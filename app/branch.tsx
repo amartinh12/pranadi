@@ -151,7 +151,7 @@ const styles = StyleSheet.create({
   },
   cardDescription: {
     fontFamily: fonts.body,
-    color: neutralColors.textSecondary,
+    color: '#4A4642', // a little darker than textSecondary (#6A6662) so it reads more easily
     textAlign: 'center',
   },
 });

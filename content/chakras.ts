@@ -63,7 +63,7 @@ export interface Chakra {
   sessions?:       PracticeSession[];            // Pause / Flow / Journey; filled per chakra as ready
 }
 
-// ─── Session Data (Root & Sacral) ────────────────────────────────────────────
+// ─── Session Data (Root, Sacral, Solar Plexus & Heart) ────────────────────────────────────────────
 // Source: Drive "PraNadi" folder → "Naming and pose" docs. Numbers match the
 // illustration file names, and sessions always run in numbered order.
 
@@ -82,6 +82,19 @@ const sanskritNames: Record<string, string> = {
   sacral_pose10: 'Eka Pada Rajakapotasana', sacral_pose11: 'Baddha Konasana', sacral_pose12: 'Supta Baddha Konasana',
   sacral_pose13: 'Ananda Balasana', sacral_pose14: 'Marjaryasana–Bitilasana', sacral_pose15: 'Supta Matsyendrasana',
   sacral_pose16: 'Setu Bandha Sarvangasana', sacral_pose17: 'Apanasana', sacral_pose18: 'Savasana',
+  solar_pose1: 'Tadasana', solar_pose2: 'Virabhadrasana I', solar_pose3: 'Virabhadrasana II',
+  solar_pose4: 'Virabhadrasana III', solar_pose5: 'Utkatasana', solar_pose6: 'Ardha Chandrasana',
+  solar_pose7: 'Phalakasana', solar_pose8: 'Navasana', solar_pose9: 'Vasisthasana',
+  solar_pose10: 'Ardha Matsyendrasana', solar_pose11: 'Bhujangasana', solar_pose12: 'Salamba Bhujangasana',
+  solar_pose13: 'Setu Bandha Sarvangasana', solar_pose14: 'Balasana', solar_pose15: 'Apanasana',
+  solar_pose16: 'Savasana',
+  heart_pose1: 'Marjaryasana–Bitilasana', heart_pose2: 'Salamba Bhujangasana', heart_pose3: 'Bhujangasana',
+  heart_pose4: 'Uttana Shishosana', heart_pose5: 'Setu Bandha Sarvangasana', heart_pose6: 'Ustrasana',
+  heart_pose7: 'Matsyasana', heart_pose8: 'Salamba Matsyasana', heart_pose9: 'Ardha Bhujangasana',
+  heart_pose10: 'Supta Baddha Konasana', heart_pose11: 'Virabhadrasana I', heart_pose12: 'Baddha Virabhadrasana',
+  heart_pose13: 'Adho Mukha Svanasana', heart_pose14: 'Vasisthasana', heart_pose15: 'Vrksasana',
+  heart_pose16: 'Balasana', heart_pose17: 'Sukhasana', heart_pose18: 'Garudasana (arms)',
+  heart_pose19: 'Savasana', heart_pose20: 'Viparita Karani',
 };
 
 const step = (key: string, en: string, description: string): SessionStep => ({
@@ -214,6 +227,122 @@ const sacralPoses: SessionStep[] = [
     'Lie on your back with your legs relaxed and arms by your sides, palms up. Close your eyes, let your breath be natural and rest completely.'),
 ];
 
+const solarWarmups: SessionStep[] = [
+  step('solar_warmup1', 'Belly drawing in',
+    'Lie on your back with your knees bent and a hand on your belly. Breathe in to let your belly rise, then draw it gently in as you breathe out.'),
+  step('solar_warmup2', 'Standing side bends',
+    'Stand with your feet hip-width apart. Reach one arm overhead and lean to the opposite side, then switch. Keep your breath smooth.'),
+  step('solar_warmup3', 'Seated twists',
+    'Sit tall with your legs crossed. Place one hand on your opposite knee and gently twist, looking over your shoulder. Return to centre and switch sides.'),
+  step('solar_warmup4', 'Cat-cow with intention',
+    'On hands and knees, arch and round your spine slowly. As you move, bring your attention to your belly and the strength you carry there.'),
+  step('solar_warmup5', 'Standing torso circles',
+    'Stand with your feet wide and hands on your hips. Draw slow, wide circles with your torso, then change direction.'),
+  step('solar_warmup6', 'Sun Salutation A',
+    'Flow through one round: reach up, fold forward, step back to plank, lower down, lift into cobra, press back to downward dog, then walk forward and rise. Move with your breath.'),
+  step('solar_warmup7', 'Heel pushes lying down',
+    'Lie on your back with one knee bent. Press the opposite heel away from you, engaging your belly, then switch legs.'),
+  step('solar_warmup8', 'Bellows breath gentle',
+    'Sit tall with your legs crossed. Breathe in and out through your nose in short, steady pulses, letting your belly move. Keep it gentle and stop if you feel dizzy.'),
+];
+
+const solarPoses: SessionStep[] = [
+  step('solar_pose1', 'Mountain pose',
+    'Stand tall with your feet together and arms by your sides. Ground through your feet, lengthen your spine and breathe steadily.'),
+  step('solar_pose2', 'Warrior I',
+    'Step one foot back, bend your front knee and square your hips forward. Reach your arms overhead and lift your chest.'),
+  step('solar_pose3', 'Warrior II',
+    'Open your hips to the side, bend your front knee and stretch your arms wide. Gaze over your front hand and stay strong through your legs.'),
+  step('solar_pose4', 'Warrior III',
+    'From standing, hinge forward and lift one leg behind you until your body forms a line. Reach your arms forward and find your balance.'),
+  step('solar_pose5', 'Chair pose',
+    'Bend your knees as if sitting back into a chair. Reach your arms overhead and keep your chest lifted and weight in your heels.'),
+  step('solar_pose6', 'Half moon pose',
+    'From a standing side bend, place one hand on the floor or a block and lift the opposite leg. Open your chest and extend your top arm upward.'),
+  step('solar_pose7', 'Plank pose',
+    'Place your hands under your shoulders and extend your legs behind you in one long line. Draw your belly in and hold steady.'),
+  step('solar_pose8', 'Boat pose',
+    'Sit with your knees bent, lean back slightly and lift your feet. Extend your arms forward and keep your chest open and spine long.'),
+  step('solar_pose9', 'Side plank',
+    'From plank, turn onto the edge of one foot and stack your feet. Lift your top arm to the sky and press your hips up.'),
+  step('solar_pose10', 'Half lord of the fishes',
+    'Sit tall with one foot crossed over the opposite knee. Twist toward the bent knee, using your hand on the floor behind you to lengthen your spine.'),
+  step('solar_pose11', 'Cobra',
+    'Lie on your belly with your hands beneath your shoulders. Press into your hands and lift your chest, keeping your shoulders away from your ears.'),
+  step('solar_pose12', 'Sphinx pose',
+    'Lie on your belly and prop yourself up on your forearms, elbows under your shoulders. Lift your chest and breathe into your belly.'),
+  step('solar_pose13', 'Bridge',
+    'Lie on your back with your knees bent and feet hip-width apart. Press into your feet and lift your hips, then lower down slowly.'),
+  step('solar_pose14', "Child's pose",
+    'Kneel and sit back toward your heels, then fold forward with your arms stretched out in front. Rest your forehead down and breathe.'),
+  step('solar_pose15', 'Knees-to-chest',
+    'Lie on your back and hug both knees into your chest. Rest and breathe, letting your belly soften.'),
+  step('solar_pose16', 'Savasana',
+    'Lie on your back with your legs relaxed and arms by your sides, palms up. Close your eyes, let your breath be natural and rest completely.'),
+];
+
+const heartWarmups: SessionStep[] = [
+  step('heart_warmup1', 'Shoulder rolls',
+    'Stand or sit tall. Place your fingertips on your shoulders and draw slow circles with your elbows, then change direction.'),
+  step('heart_warmup2', 'Chest expansion',
+    'Stand tall and open your arms wide as you breathe in, broadening across your chest. Bring them back in as you breathe out.'),
+  step('heart_warmup3', 'Arm circles',
+    'Stretch your arms out to the sides and draw slow circles, from small to large. Change direction halfway.'),
+  step('heart_warmup4', 'Heart-melting breath',
+    'Bring your palms together at your chest. Breathe slowly and let your heart soften with each breath out.'),
+  step('heart_warmup5', 'Cat-cow with chest emphasis',
+    'On hands and knees, arch your spine and lift your chest forward and up, then round your back. Let your heart lead each movement.'),
+  step('heart_warmup6', 'Side opening',
+    'Stand tall and reach one arm overhead, leaning gently to the side. Open along your ribs and breathe, then switch sides.'),
+  step('heart_warmup7', 'Cactus arms',
+    'Bend your elbows at shoulder height with your palms facing forward. Draw your shoulder blades together to open your chest, then relax.'),
+  step('heart_warmup8', 'Breath of gratitude',
+    'Place one hand over the other on your heart. Close your eyes and breathe slowly, bringing to mind something you are thankful for.'),
+];
+
+const heartPoses: SessionStep[] = [
+  step('heart_pose1', 'Cat-Cow with chest lift',
+    'On hands and knees, lift your chest and gaze forward as you breathe in, then round your spine as you breathe out. Let your chest lead the movement.'),
+  step('heart_pose2', 'Sphinx pose',
+    'Lie on your belly and prop yourself up on your forearms, elbows under your shoulders. Lift your chest and breathe into your heart.'),
+  step('heart_pose3', 'Cobra pose',
+    'Lie on your belly with your hands beneath your shoulders. Press into your hands and lift your chest, keeping your shoulders away from your ears.'),
+  step('heart_pose4', 'Puppy pose',
+    'From hands and knees, walk your hands forward and lower your chest toward the floor, hips staying above your knees. Rest your forehead down.'),
+  step('heart_pose5', 'Bridge pose',
+    'Lie on your back with your knees bent and feet hip-width apart. Press into your feet and lift your hips, opening across your chest.'),
+  step('heart_pose6', 'Camel pose',
+    'Kneel with your hips over your knees. Place your hands on your lower back or heels and lift your chest up and back. Move gently.'),
+  step('heart_pose7', 'Fish pose',
+    'Lie on your back with your hands under your hips. Press into your forearms and lift your chest, letting your head rest back gently.'),
+  step('heart_pose8', 'Supported fish',
+    'Lie back over a block placed under your upper back, arms resting open. Let your chest open and breathe slowly.'),
+  step('heart_pose9', 'Low cobra',
+    'Lie on your belly and lift your chest just a little, keeping your elbows bent and close. Stay soft and breathe.'),
+  step('heart_pose10', 'Reclined bound angle',
+    'Lie on your back with the soles of your feet together and your knees falling open. Rest your hands on your heart or by your sides.'),
+  step('heart_pose11', 'Warrior I with chest opening',
+    'Step one foot back and bend your front knee. Reach your arms up and back, lifting your chest toward the sky.'),
+  step('heart_pose12', 'Humble warrior',
+    'From Warrior I, clasp your hands behind your back and fold your chest inside your front knee. Let your arms stretch overhead.'),
+  step('heart_pose13', 'Downward facing dog',
+    'From hands and knees, lift your hips up and back. Press your chest toward your thighs and let your head hang heavy.'),
+  step('heart_pose14', 'Side plank with heart lift',
+    'From plank, turn onto the edge of one foot and stack your feet. Lift your top arm to the sky and open your chest.'),
+  step('heart_pose15', 'Tree with arms open',
+    'Stand on one foot with the other foot resting against your standing leg. Open your arms wide and lift your chest.'),
+  step('heart_pose16', "Child's pose with extended arms",
+    'Kneel and sit back toward your heels. Fold forward with your arms stretched out in front, letting your chest soften toward the floor.'),
+  step('heart_pose17', 'Heart-centered seat',
+    'Sit comfortably with your legs crossed. Open your arms wide with palms up, lift your chest and breathe into your heart.'),
+  step('heart_pose18', 'Eagle arms, seated',
+    'Sit tall with your legs crossed. Wrap one arm under the other and bring your palms together, lifting your elbows. Switch sides.'),
+  step('heart_pose19', 'Savasana with hand on heart',
+    'Lie on your back with your legs relaxed. Rest one hand on your heart, close your eyes and let your breath be natural.'),
+  step('heart_pose20', 'Legs up the wall',
+    'Lie on your back with your hips close to a wall and your legs resting up against it. Open your arms wide and rest your chest.'),
+];
+
 const sessionNames = {
   pause:   { en: 'Pause',   es: '' },
   flow:    { en: 'Flow',    es: '' },
@@ -236,6 +365,24 @@ const sacralSessions: PracticeSession[] = [
     poses: pick(sacralPoses, [1, 3, 4, 5, 8, 10, 13, 15, 18]) },
   { level: 'journey', name: sessionNames.journey, minutes: 45, warmups: sacralWarmups,
     poses: sacralPoses },
+];
+
+const solarSessions: PracticeSession[] = [
+  { level: 'pause',   name: sessionNames.pause,   minutes: 5,  warmups: [],
+    poses: pick(solarPoses, [12, 13, 14, 15, 16]) },
+  { level: 'flow',    name: sessionNames.flow,    minutes: 20, warmups: pick(solarWarmups, [1, 2, 4]),
+    poses: pick(solarPoses, [1, 2, 3, 5, 7, 11, 14, 16]) },
+  { level: 'journey', name: sessionNames.journey, minutes: 45, warmups: solarWarmups,
+    poses: solarPoses },
+];
+
+const heartSessions: PracticeSession[] = [
+  { level: 'pause',   name: sessionNames.pause,   minutes: 5,  warmups: [],
+    poses: pick(heartPoses, [10, 16, 17, 19, 20]) },
+  { level: 'flow',    name: sessionNames.flow,    minutes: 20, warmups: pick(heartWarmups, [1, 5, 8]),
+    poses: pick(heartPoses, [1, 2, 6, 7, 13, 15, 17, 19]) },
+  { level: 'journey', name: sessionNames.journey, minutes: 45, warmups: heartWarmups,
+    poses: heartPoses },
 ];
 
 // ─── Chakra Data ─────────────────────────────────────────────────────────────
@@ -410,6 +557,7 @@ export const chakras: Chakra[] = [
     },
     blockedSummary:  { en: 'Low self-esteem, need for control, anger, insecurity, passivity or aggressiveness', es: '' },
     balancedSummary: { en: 'Self-confidence, willpower, balanced inner power, self-discipline', es: '' },
+    sessions: solarSessions,
   },
 
   // ── 4. Heart ───────────────────────────────────────────────────────────────
@@ -464,6 +612,7 @@ export const chakras: Chakra[] = [
     },
     blockedSummary:  { en: 'Emotional closure, difficulty forgiving, emotional dependency, deep sadness', es: '' },
     balancedSummary: { en: 'Self-love, empathy, compassion, openness to give & receive love, relational harmony', es: '' },
+    sessions: heartSessions,
   },
 
   // ── 5. Throat ──────────────────────────────────────────────────────────────

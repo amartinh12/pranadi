@@ -9,7 +9,15 @@ import { chakraDeep, fonts, neutralColors, poseColors, spacing, fontSize } from 
 import { Chakra, chakras, SessionStep } from '../content/chakras';
 import { poseImages } from '../content/poseImages';
 
-const rootSymbol = require('../assets/root-symbol.png');
+// Painted chakra symbols (transparent cut-outs). `fill` is how much of each image the
+// lotus covers, so every lotus is drawn at the same visual size as the Root one.
+const SYMBOLS: Record<string, { src: number; fill: number }> = {
+  root:        { src: require('../assets/root-symbol.png'),         fill: 0.946 },
+  sacral:      { src: require('../assets/symbol-sacral.png'),       fill: 0.83 },
+  solarPlexus: { src: require('../assets/symbol-solar-plexus.png'), fill: 0.87 },
+  heart:       { src: require('../assets/symbol-heart.png'),        fill: 0.89 },
+};
+const ROOT_FILL = SYMBOLS.root.fill;
 
 const formatTime = (total: number) =>
   `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`;
@@ -92,11 +100,14 @@ function StepPage({
       <View style={styles.cardWrap}>
         <View style={[styles.card, compact && styles.cardCompact]}>
           {/* Chakra header */}
-          {chakra.id === 'root' ? (
-            // Painted Root lotus (cut out, transparent) in place of the seed-sound circle
+          {SYMBOLS[chakra.id] ? (
+            // Painted lotus (cut out, transparent) in place of the seed-sound circle
             <Image
-              source={rootSymbol}
-              style={{ width: compact ? 46 : 58, height: compact ? 47 : 60 }}
+              source={SYMBOLS[chakra.id].src}
+              style={{
+                width:  (compact ? 46 : 58) * (ROOT_FILL / SYMBOLS[chakra.id].fill),
+                height: (compact ? 47 : 60) * (ROOT_FILL / SYMBOLS[chakra.id].fill),
+              }}
               resizeMode="contain"
               accessible={false}
             />
