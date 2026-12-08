@@ -60,6 +60,7 @@ export interface Chakra {
   blockedSummary:  LocalizedString;
   balancedSummary: LocalizedString;
   qualities?:      LocalizedList;                // three short words shown on the pose screen
+  carryItWithYou?: { title: LocalizedString; tips: LocalizedList }; // closing page after a practice
   sessions?:       PracticeSession[];            // Pause / Flow / Journey; filled per chakra as ready
 }
 
@@ -680,6 +681,20 @@ export const chakras: Chakra[] = [
     blockedSummary:  { en: 'Fears, anxiety, insecurity, financial problems, disconnection from the body, fatigue', es: '' },
     balancedSummary: { en: 'Sense of stability, basic trust, connection with the body, vital energy, grounding', es: '' },
     qualities: { en: ['Grounding', 'Stability', 'Calm'], es: [] },
+    carryItWithYou: {
+      title: { en: 'Root Chakra — Grounding & Stability', es: '' },
+      tips: {
+        en: [
+          'Walk barefoot or tend to your garden.',
+          'Create a comforting daily routine.',
+          'Organize your surroundings.',
+          'Enjoy root vegetables and warming foods.',
+          'Allow yourself to rest deeply.',
+          'Chant LAM.',
+        ],
+        es: [],
+      },
+    },
     sessions: rootSessions,
   },
 
@@ -736,6 +751,20 @@ export const chakras: Chakra[] = [
     blockedSummary:  { en: 'Guilt, sexual repression, creative blocks, emotional dependency, addictions', es: '' },
     balancedSummary: { en: 'Emotional fluidity, active creativity, body enjoyment, healthy relationships', es: '' },
     qualities: { en: ['Flow', 'Creativity', 'Pleasure'], es: [] },
+    carryItWithYou: {
+      title: { en: 'Sacral Chakra — Creativity & Pleasure', es: '' },
+      tips: {
+        en: [
+          'Dance freely or go for a swim.',
+          'Enjoy a mindful bath.',
+          'Paint, write, or create without expectations.',
+          'Give yourself permission to feel and enjoy.',
+          'Nourish yourself with oranges, papaya, or coconut.',
+          'Chant VAM.',
+        ],
+        es: [],
+      },
+    },
     sessions: sacralSessions,
   },
 
@@ -791,6 +820,20 @@ export const chakras: Chakra[] = [
     },
     blockedSummary:  { en: 'Low self-esteem, need for control, anger, insecurity, passivity or aggressiveness', es: '' },
     balancedSummary: { en: 'Self-confidence, willpower, balanced inner power, self-discipline', es: '' },
+    carryItWithYou: {
+      title: { en: 'Solar Plexus Chakra — Confidence & Personal Power', es: '' },
+      tips: {
+        en: [
+          'Spend time in the sunshine.',
+          'Move your body with intention.',
+          'Honor your boundaries and practice saying no.',
+          'Keep a promise to yourself.',
+          'Enjoy pineapple, turmeric, or cinnamon.',
+          'Chant RAM.',
+        ],
+        es: [],
+      },
+    },
     sessions: solarSessions,
   },
 
@@ -846,6 +889,20 @@ export const chakras: Chakra[] = [
     },
     blockedSummary:  { en: 'Emotional closure, difficulty forgiving, emotional dependency, deep sadness', es: '' },
     balancedSummary: { en: 'Self-love, empathy, compassion, openness to give & receive love, relational harmony', es: '' },
+    carryItWithYou: {
+      title: { en: 'Heart Chakra — Love & Compassion', es: '' },
+      tips: {
+        en: [
+          'Do something loving for yourself.',
+          'Express gratitude and affection.',
+          'Practice forgiveness at your own pace.',
+          'Give and receive love freely.',
+          'Enjoy green fruits or a cup of rose tea.',
+          'Chant YAM.',
+        ],
+        es: [],
+      },
+    },
     sessions: heartSessions,
   },
 
@@ -901,6 +958,20 @@ export const chakras: Chakra[] = [
     },
     blockedSummary:  { en: 'Difficulty expressing oneself, fear of judgment, lies, sore throat, creative blocks', es: '' },
     balancedSummary: { en: 'Clear & loving communication, authentic expression, active listening, voice aligned with the soul', es: '' },
+    carryItWithYou: {
+      title: { en: 'Throat Chakra — Truth & Expression', es: '' },
+      tips: {
+        en: [
+          'Express your feelings honestly.',
+          'Sing, hum, or speak affirmations aloud.',
+          'Listen to others with presence.',
+          'Make space for intentional silence.',
+          'Enjoy warm herbal tea with honey.',
+          'Chant HAM.',
+        ],
+        es: [],
+      },
+    },
     sessions: throatSessions,
   },
 
@@ -956,6 +1027,20 @@ export const chakras: Chakra[] = [
     },
     blockedSummary:  { en: 'Spiritual disconnection, existential emptiness, depression, feeling of isolation', es: '' },
     balancedSummary: { en: 'Awakened intuition, inner clarity, active imagination, connection with the soul and dreams', es: '' },
+    carryItWithYou: {
+      title: { en: 'Third Eye Chakra — Intuition & Clarity', es: '' },
+      tips: {
+        en: [
+          'Take a break from screens.',
+          'Write down your dreams.',
+          'Observe the night sky.',
+          'Listen to your inner wisdom.',
+          'Enjoy blueberries, purple grapes, or dark chocolate.',
+          'Chant OM.',
+        ],
+        es: [],
+      },
+    },
     sessions: thirdEyeSessions,
   },
 
@@ -1014,6 +1099,20 @@ export const chakras: Chakra[] = [
     // by the content guide notes.
     blockedSummary:  { en: 'Inner peace, wisdom, connection with the All, expanded awareness, trust in the divine path — when blocked: fears, disconnection, emptiness', es: '' },
     balancedSummary: { en: 'Inner peace, wisdom, connection with the All, expanded awareness, trust in the divine path', es: '' },
+    carryItWithYou: {
+      title: { en: 'Crown Chakra — Spiritual Connection', es: '' },
+      tips: {
+        en: [
+          'Spend a few moments in silence.',
+          'Practice prayer or spiritual reflection.',
+          'Find wonder in nature.',
+          'Release the need to control everything.',
+          'Practice gratitude or an act of service.',
+          'Chant OM.',
+        ],
+        es: [],
+      },
+    },
     sessions: crownSessions,
   },
 ];

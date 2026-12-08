@@ -1,4 +1,8 @@
-import { Image, ScrollView, StyleSheet, TouchableOpacity, View, useWindowDimensions } from 'react-native';
+import { useState } from 'react';
+import {
+  Image, KeyboardAvoidingView, Modal, Pressable, ScrollView, StyleSheet, TextInput, TouchableOpacity, View,
+  useWindowDimensions,
+} from 'react-native';
 import { Text } from '../components/Text';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter, useLocalSearchParams } from 'expo-router';
@@ -68,6 +72,10 @@ export default function ChakraOfTheDayScreen() {
   const accent = chakraColors[chakra.colorToken];
   const ink = onColor(accent);
 
+  // The reflection lives only in memory while this screen is open. Nothing is saved.
+  const [reflection, setReflection] = useState('');
+  const [writing, setWriting] = useState(false);
+
   // Cover the screen on tall phones, fit whole on short/wide ones
   const tall = height / width >= 1.95;
   const scale = tall ? Math.max(width / ART_W, height / ART_H) : Math.min(width / ART_W, height / ART_H);
@@ -81,7 +89,17 @@ export default function ChakraOfTheDayScreen() {
   const symbol = SYMBOLS[chakra.colorToken];
   const lotusBox = symbol ? LOTUS_D / symbol.fill : 0;
   const lotusSpace = symbol ? Math.max(0, top0 + LOTUS_BOTTOM * scale - (insets.top + 14)) : 0;
-  const titleSize = Math.min(Math.max(width * 0.092, 32), 38);
+  // Shrink type and spacing just enough that everything fits on one screen (never below 70%)
+  const viewH = height - (footerBottom + BUTTON_H + 10);
+  const [fit, setFit] = useState(1);
+  const onContentSize = (_w: number, h: number) => {
+    if (h > viewH + 1 && fit > 0.7) setFit(f => Math.max(0.7, f * Math.max(0.9, viewH / h)));
+  };
+  const z = (n: number) => n * fit;
+  const cardFit = { paddingVertical: z(18), marginBottom: z(14) };
+  const labelFit = { fontSize: z(12), marginBottom: z(8) };
+  const textFit = { fontSize: z(18), lineHeight: z(27) };
+  const titleSize = z(Math.min(Math.max(width * 0.092, 32), 38));
 
   return (
     <View style={styles.screen}>
@@ -122,33 +140,84 @@ export default function ChakraOfTheDayScreen() {
 
       <ScrollView
         style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: footerBottom + BUTTON_H + 10 }}
-        contentContainerStyle={[styles.scroll, { paddingTop: insets.top + 14 }]}
+        contentContainerStyle={[styles.scroll, { paddingTop: insets.top + 14, paddingBottom: z(12) }]}
         showsVerticalScrollIndicator={false}
+        onContentSizeChange={onContentSize}
       >
         <View style={{ height: lotusSpace }} />
 
-        <Text style={[styles.title, { fontSize: titleSize, lineHeight: titleSize * 1.2 }]} accessibilityRole="header">
+        <Text
+          style={[styles.title, { fontSize: titleSize, lineHeight: titleSize * 1.2, marginTop: z(14) }]}
+          accessibilityRole="header"
+        >
           {chakra.displayName.en}
         </Text>
 
-        <Text style={styles.descriptor}>{chakra.descriptor.en}</Text>
+        <Text style={[styles.descriptor, { fontSize: z(17), lineHeight: z(26), marginTop: z(10) }]}>{chakra.descriptor.en}</Text>
 
-        <View style={[styles.divider, { backgroundColor: accent }]} />
+        <View style={[styles.divider, { backgroundColor: accent, marginTop: z(18), marginBottom: z(20) }]} />
 
         {/* ── Affirmation ── */}
-        <View style={styles.card}>
+        <View style={[styles.card, cardFit]}>
           <View style={[styles.bar, { backgroundColor: accent }]} />
-          <Text style={styles.label}>AFFIRMATION</Text>
-          <Text style={styles.cardText}>“{chakra.affirmation.en}”</Text>
+          <Text style={[styles.label, labelFit]}>AFFIRMATION</Text>
+          <Text style={[styles.cardText, textFit]}>“{chakra.affirmation.en}”</Text>
         </View>
 
         {/* ── Journal prompt ── */}
-        <View style={styles.card}>
+        <View style={[styles.card, cardFit]}>
           <View style={[styles.bar, { backgroundColor: '#D3CAC0' }]} />
-          <Text style={styles.label}>JOURNAL PROMPT</Text>
-          <Text style={styles.cardText}>“{chakra.journalPrompt.en}”</Text>
+          <Text style={[styles.label, labelFit]}>JOURNAL PROMPT</Text>
+          <Text style={[styles.cardText, textFit]}>“{chakra.journalPrompt.en}”</Text>
         </View>
+
+        {/* ── My reflection: tap to open the writing window (optional, kept in memory only) ── */}
+        <TouchableOpacity
+          style={[styles.reflectionButton, { borderColor: accent, height: z(46), marginTop: z(4) }]}
+          onPress={() => setWriting(true)}
+          activeOpacity={0.7}
+          accessibilityRole="button"
+          accessibilityLabel="My reflection. Opens a space to write."
+        >
+          <Text style={[styles.pencil, { color: accent }]} accessible={false}>✎</Text>
+          <Text style={styles.reflectionButtonText}>MY REFLECTION</Text>
+        </TouchableOpacity>
       </ScrollView>
+
+      {/* ── Writing window ── */}
+      <Modal visible={writing} transparent animationType="slide" onRequestClose={() => setWriting(false)}>
+        <KeyboardAvoidingView style={styles.sheetWrap} behavior="padding">
+          <Pressable style={StyleSheet.absoluteFill} onPress={() => setWriting(false)} accessible={false} />
+          <View style={[styles.sheet, { paddingBottom: insets.bottom + 18 }]}>
+            <View style={styles.reflectionHeading}>
+              <Text style={[styles.pencil, { color: accent }]} accessible={false}>✎</Text>
+              <Text style={[styles.label, { marginBottom: 0 }]}>MY REFLECTION</Text>
+            </View>
+            <Text style={styles.sheetPrompt}>“{chakra.journalPrompt.en}”</Text>
+            <TextInput
+              style={[styles.reflectionInput, { borderColor: accent }]}
+              value={reflection}
+              onChangeText={setReflection}
+              placeholder="Let your thoughts flow..."
+              placeholderTextColor={neutralColors.textSecondary}
+              selectionColor={accent}
+              multiline
+              autoFocus
+              textAlignVertical="top"
+              accessibilityLabel={`My reflection on: ${chakra.journalPrompt.en}`}
+            />
+            <TouchableOpacity
+              style={[styles.sheetDone, { backgroundColor: accent }]}
+              onPress={() => setWriting(false)}
+              activeOpacity={0.85}
+              accessibilityRole="button"
+              accessibilityLabel="Done"
+            >
+              <Text style={[styles.buttonText, { color: ink }]}>Done</Text>
+            </TouchableOpacity>
+          </View>
+        </KeyboardAvoidingView>
+      </Modal>
 
       {/* ── Continue, above the hills ── */}
       <View style={[styles.footer, { bottom: footerBottom }]}>
@@ -212,6 +281,70 @@ const styles = StyleSheet.create({
     lineHeight: 27,
     color: neutralColors.textPrimary,
     textAlign: 'left',
+  },
+  reflectionHeading: {
+    flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', gap: 8, paddingVertical: 8, paddingLeft: 6,
+  },
+  reflectionButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    height: 46,
+    paddingHorizontal: 26,
+    marginTop: 4,
+    marginBottom: 6,
+    borderRadius: 23,
+    borderWidth: 1.5,
+    backgroundColor: CARD,
+    shadowColor: '#2B241E',
+    shadowOpacity: 0.08,
+    shadowRadius: 6,
+    shadowOffset: { width: 0, height: 2 },
+  },
+  reflectionButtonText: {
+    fontFamily: fonts.bodyMedium,
+    fontSize: 13,
+    letterSpacing: 1.6,
+    color: neutralColors.textPrimary,
+  },
+  pencil: { fontSize: 17, lineHeight: 20 },
+  sheetWrap: { flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(43, 36, 30, 0.25)' },
+  sheet: {
+    backgroundColor: PAPER,
+    borderTopLeftRadius: 28,
+    borderTopRightRadius: 28,
+    paddingTop: 14,
+    paddingHorizontal: 24,
+  },
+  sheetPrompt: {
+    fontFamily: fonts.italic,
+    fontSize: 16,
+    lineHeight: 24,
+    color: neutralColors.textSecondary,
+    marginTop: 4,
+    marginBottom: 14,
+  },
+  sheetDone: {
+    alignSelf: 'center',
+    marginTop: 16,
+    height: 50,
+    paddingHorizontal: 48,
+    borderRadius: 25,
+    justifyContent: 'center',
+  },
+  reflectionInput: {
+    minHeight: 160,
+    maxHeight: 280,
+    backgroundColor: CARD,
+    borderWidth: 1,
+    borderRadius: 22,
+    paddingTop: 16,
+    paddingBottom: 16,
+    paddingHorizontal: 20,
+    fontFamily: fonts.body,
+    fontSize: 17,
+    lineHeight: 25,
+    color: neutralColors.textPrimary,
   },
   footer: { position: 'absolute', left: 0, right: 0, alignItems: 'center' },
   button: {
