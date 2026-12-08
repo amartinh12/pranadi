@@ -1,14 +1,16 @@
 {
   "expo": {
-    "name": "pranadi-init",
-    "slug": "pranadi-init",
+    "name": "PraNadi",
+    "slug": "pranadi",
     "scheme": "pranadi",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": false,
+      "bundleIdentifier": "com.pranadi.app",
+      "buildNumber": "1"
     },
     "android": {
       "adaptiveIcon": {
