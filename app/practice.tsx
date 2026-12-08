@@ -64,13 +64,11 @@ function SproutIcon({ color }: { color: string }) {
 // pauses/resumes it, and becomes Next once the time is up. The timer lives only
 // in this component's state and starts fresh on each page.
 function StepPage({
-  step, seconds, chakra, accent, label, isLast, onBack, onNext, onExit, hz,
-  musicOn, voiceOn, onToggleMusic, onToggleVoice, onTimerDone,
+  step, seconds, chakra, accent, label, isLast, onBack, onNext, onExit, hz, soundOn, onToggleSound, onTimerDone,
 }: {
   step: SessionStep; seconds: number; chakra: Chakra; accent: string; label: string;
   isLast: boolean; onBack?: () => void; onNext: () => void; onExit: () => void;
-  hz?: number; musicOn: boolean; voiceOn: boolean;
-  onToggleMusic: () => void; onToggleVoice: () => void; onTimerDone: () => void;
+  hz?: number; soundOn: boolean; onToggleSound: () => void; onTimerDone: () => void;
 }) {
   const insets = useSafeAreaInsets();
   const { height: windowHeight } = useWindowDimensions();
@@ -100,7 +98,7 @@ function StepPage({
   const done = remaining <= 0;
 
   // Breathing guide: a new step every 4 seconds while the timer runs. The cue fades in and
-  // out on the card, and a recorded voice says it softly (unless the voice is muted).
+  // out on the card, and a recorded voice says it softly (unless sound is muted).
   const breathing = running && !done;
   const elapsed = seconds - remaining;
   const breathStep = Math.floor(elapsed / BREATH_SECONDS) % BREATH.length;
@@ -118,7 +116,7 @@ function StepPage({
     }
     if (elapsed % BREATH_SECONDS !== 0 || lastCue.current === elapsed) return;
     lastCue.current = elapsed;
-    if (voiceOn) {
+    if (soundOn) {
       // Rewind, then play once the rewind has finished (playing straight away can be dropped)
       const voice = voices[breathStep];
       voice.volume = 1;
@@ -131,7 +129,7 @@ function StepPage({
       Animated.timing(cueOpacity, { toValue: 0, duration: 900, useNativeDriver: true }),
     ]).start();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [breathing, elapsed, breathStep, voiceOn, cueOpacity]);
+  }, [breathing, elapsed, breathStep, soundOn, cueOpacity]);
 
   // Chime and vibrate once, when the countdown reaches zero (not when skipped)
   useEffect(() => {
@@ -162,32 +160,18 @@ function StepPage({
           <Text style={styles.exitText}>✕</Text>
         </TouchableOpacity>
         <Text style={styles.progressLabel}>{label}</Text>
-        {/* Mute buttons: Music (bowl tone and chime) and Voice (breathing cues) */}
+        {/* One mute button for all sound: bowl tone, chime and voice */}
         <View style={[styles.headerSide, styles.headerSideRight]}>
-          {hz ? (
-            <TouchableOpacity
-              style={[styles.mutePill, { borderColor: musicOn ? accent : poseColors.gray }]}
-              onPress={onToggleMusic}
-              hitSlop={6}
-              accessibilityRole="switch"
-              accessibilityState={{ checked: musicOn }}
-              accessibilityLabel="Music"
-            >
-              <Text style={[styles.muteText, !musicOn && styles.muteTextOff, { color: musicOn ? accent : poseColors.gray }]}>
-                Music
-              </Text>
-            </TouchableOpacity>
-          ) : null}
           <TouchableOpacity
-            style={[styles.mutePill, { borderColor: voiceOn ? accent : poseColors.gray }]}
-            onPress={onToggleVoice}
-            hitSlop={6}
+            style={[styles.mutePill, { borderColor: soundOn ? accent : poseColors.gray }]}
+            onPress={onToggleSound}
+            hitSlop={8}
             accessibilityRole="switch"
-            accessibilityState={{ checked: voiceOn }}
-            accessibilityLabel="Voice"
+            accessibilityState={{ checked: soundOn }}
+            accessibilityLabel="Sound"
           >
-            <Text style={[styles.muteText, !voiceOn && styles.muteTextOff, { color: voiceOn ? accent : poseColors.gray }]}>
-              Voice
+            <Text style={[styles.muteText, { color: soundOn ? accent : poseColors.gray }]}>
+              {soundOn ? '♪ Sound on' : '♪ Muted'}
             </Text>
           </TouchableOpacity>
         </View>
@@ -299,12 +283,11 @@ export default function PracticeScreen() {
   const chakra = chakras.find(c => c.id === chakraId);
   const session = chakra?.sessions?.find(s => s.level === level);
 
-  // The chakra's tone plays softly through the whole practice. Music and voice can each be
-  // muted; both start on and nothing is remembered.
+  // The chakra's tone plays softly through the whole practice. One button mutes all sound
+  // (tone, chime and voice); it starts on and nothing is remembered.
   const tone = chakra ? TONES[chakra.id] : undefined;
   const player = useAudioPlayer(tone?.src);
-  const [musicOn, setMusicOn] = useState(true);
-  const [voiceOn, setVoiceOn] = useState(true);
+  const [soundOn, setSoundOn] = useState(true);
   const chime = useAudioPlayer(CHIME);
   useEffect(() => {
     setAudioModeAsync({ playsInSilentMode: true }).catch(() => {});
@@ -313,9 +296,9 @@ export default function PracticeScreen() {
     if (!tone) return;
     player.loop = true;
     player.volume = 0.5;
-    if (musicOn) player.play();
+    if (soundOn) player.play();
     else player.pause();
-  }, [musicOn, player, tone]);
+  }, [soundOn, player, tone]);
 
   // Chakras without sessions yet keep the simple placeholder
   if (!chakra || !session) {
@@ -357,13 +340,11 @@ export default function PracticeScreen() {
         router.push({ pathname: '/closing-reflection', params: { chakraId: chakra.id } });
       }}
       hz={tone?.hz}
-      musicOn={musicOn}
-      voiceOn={voiceOn}
-      onToggleMusic={() => setMusicOn(on => !on)}
-      onToggleVoice={() => setVoiceOn(on => !on)}
+      soundOn={soundOn}
+      onToggleSound={() => setSoundOn(on => !on)}
       onTimerDone={() => {
         Vibration.vibrate();
-        if (musicOn) {
+        if (soundOn) {
           chime.volume = 0.8;
           chime.seekTo(0).then(() => chime.play(), () => chime.play());
         }
@@ -399,7 +380,6 @@ const styles = StyleSheet.create({
   headerSideRight: { flexDirection: 'row', justifyContent: 'flex-end', alignItems: 'center', gap: 6 },
   mutePill: { borderWidth: 1, borderRadius: 12, paddingHorizontal: 8, paddingVertical: 3 },
   muteText: { fontFamily: fonts.bodyMedium, fontSize: 12 },
-  muteTextOff: { textDecorationLine: 'line-through' },
   exitText: {
     fontSize: fontSize.title,
     color: poseColors.gray,
