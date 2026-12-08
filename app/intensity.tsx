@@ -133,7 +133,13 @@ export default function IntensityScreen() {
               <Text style={{ fontFamily: fonts.bodyMedium, fontSize: bodySize, color: neutralColors.textPrimary, marginTop: 2 }}>
                 {minutesFor(card.level, card.minutes)} min
               </Text>
-              <Text style={{ fontFamily: fonts.body, fontSize: bodySize, lineHeight: bodySize * 1.35, color: neutralColors.textSecondary, marginTop: 4 }}>
+              {/* Dark enough to read over the watercolour, and shrinks to stay inside the card */}
+              <Text
+                style={{ fontFamily: fonts.body, fontSize: bodySize, lineHeight: bodySize * 1.35, color: neutralColors.textPrimary, marginTop: 4 }}
+                numberOfLines={2}
+                adjustsFontSizeToFit
+                minimumFontScale={0.75}
+              >
                 {card.line}
               </Text>
             </View>
