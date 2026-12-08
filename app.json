@@ -10,7 +10,10 @@
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.pranadi.app",
-      "buildNumber": "1"
+      "buildNumber": "1",
+      "runtimeVersion": {
+        "policy": "sdkVersion"
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -27,7 +30,28 @@
     },
     "plugins": [
       "expo-router",
-      "expo-audio"
-    ]
+      [
+        "expo-audio",
+        {
+          "microphonePermission": false,
+          "recordAudioAndroid": false,
+          "enableBackgroundPlayback": false
+        }
+      ]
+    ],
+    "owner": "pranadi",
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "d09f1724-ca4d-43b6-bd9c-f6ab97238de6"
+      }
+    },
+    "updates": {
+      "url": "https://u.expo.dev/d09f1724-ca4d-43b6-bd9c-f6ab97238de6"
+    }
   }
 }
