@@ -16,6 +16,9 @@ const SYMBOLS: Record<string, { src: number; fill: number }> = {
   sacral:      { src: require('../assets/symbol-sacral.png'),       fill: 0.83 },
   solarPlexus: { src: require('../assets/symbol-solar-plexus.png'), fill: 0.87 },
   heart:       { src: require('../assets/symbol-heart.png'),        fill: 0.89 },
+  throat:      { src: require('../assets/symbol-throat.png'),       fill: 0.90 },
+  thirdEye:    { src: require('../assets/symbol-third-eye.png'),    fill: 0.95 },
+  crown:       { src: require('../assets/symbol-crown.png'),        fill: 0.91 },
 };
 const ROOT_FILL = SYMBOLS.root.fill;
 

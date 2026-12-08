@@ -63,7 +63,7 @@ export interface Chakra {
   sessions?:       PracticeSession[];            // Pause / Flow / Journey; filled per chakra as ready
 }
 
-// ─── Session Data (Root, Sacral, Solar Plexus & Heart) ────────────────────────────────────────────
+// ─── Session Data (all seven chakras) ──────────────────────────────────────────
 // Source: Drive "PraNadi" folder → "Naming and pose" docs. Numbers match the
 // illustration file names, and sessions always run in numbered order.
 
@@ -95,6 +95,27 @@ const sanskritNames: Record<string, string> = {
   heart_pose13: 'Adho Mukha Svanasana', heart_pose14: 'Vasisthasana', heart_pose15: 'Vrksasana',
   heart_pose16: 'Balasana', heart_pose17: 'Sukhasana', heart_pose18: 'Garudasana (arms)',
   heart_pose19: 'Savasana', heart_pose20: 'Viparita Karani',
+  throat_pose1: 'Simhasana', throat_pose2: 'Matsyasana', throat_pose3: 'Salamba Matsyasana',
+  throat_pose4: 'Setu Bandha Sarvangasana', throat_pose5: 'Ustrasana', throat_pose6: 'Bhujangasana',
+  throat_pose7: 'Sasangasana', throat_pose8: 'Phalakasana', throat_pose9: 'Balasana',
+  throat_pose10: 'Marjaryasana–Bitilasana', throat_pose11: 'Sukhasana', throat_pose12: 'Salamba Bhujangasana',
+  throat_pose13: 'Adho Mukha Svanasana', throat_pose14: 'Supta Baddha Konasana', throat_pose15: 'Supta Matsyendrasana',
+  throat_pose16: 'Savasana', throat_pose17: 'Sukhasana', throat_pose18: 'Virabhadrasana II',
+  throat_pose19: 'Viparita Karani', throat_pose20: 'Baddha Konasana',
+  thirdeye_pose1: 'Balasana', thirdeye_pose2: 'Adho Mukha Svanasana', thirdeye_pose3: 'Ardha Pincha Mayurasana',
+  thirdeye_pose4: 'Uttanasana', thirdeye_pose5: 'Prasarita Padottanasana', thirdeye_pose6: 'Paschimottanasana',
+  thirdeye_pose7: 'Janu Sirsasana', thirdeye_pose8: 'Baddha Konasana', thirdeye_pose9: 'Sasangasana',
+  thirdeye_pose10: 'Viparita Karani', thirdeye_pose11: 'Sukhasana', thirdeye_pose12: 'Makara Adho Mukha Svanasana',
+  thirdeye_pose13: 'Savasana', thirdeye_pose14: 'Garudasana', thirdeye_pose15: 'Vrksasana',
+  thirdeye_pose16: 'Ananda Balasana', thirdeye_pose17: 'Supta Matsyendrasana', thirdeye_pose18: 'Marjaryasana–Bitilasana',
+  thirdeye_pose19: 'Supta Baddha Konasana', thirdeye_pose20: 'Sukhasana',
+  crown_pose1: 'Padmasana / Sukhasana', crown_pose2: 'Balasana', crown_pose3: 'Sasangasana',
+  crown_pose4: 'Adho Mukha Svanasana', crown_pose5: 'Ardha Pincha Mayurasana', crown_pose6: 'Viparita Karani',
+  crown_pose7: 'Savasana', crown_pose8: 'Uttanasana', crown_pose9: 'Urdhva Hastasana',
+  crown_pose10: 'Vrksasana', crown_pose11: 'Ardha Padmasana', crown_pose12: 'Sukhasana',
+  crown_pose13: 'Supta Baddha Konasana', crown_pose14: 'Salamba Bhujangasana', crown_pose15: 'Salamba Setu Bandha Sarvangasana',
+  crown_pose16: 'Apanasana', crown_pose17: 'Baddha Konasana', crown_pose18: 'Dandasana',
+  crown_pose19: 'Marjaryasana–Bitilasana', crown_pose20: 'Sukhasana',
 };
 
 const step = (key: string, en: string, description: string): SessionStep => ({
@@ -343,6 +364,192 @@ const heartPoses: SessionStep[] = [
     'Lie on your back with your hips close to a wall and your legs resting up against it. Open your arms wide and rest your chest.'),
 ];
 
+const throatWarmups: SessionStep[] = [
+  step('throat_warmup1', 'Slow neck rolls',
+    'Sit tall and let your chin drop toward your chest. Slowly roll your head in a half circle from shoulder to shoulder, keeping the movement soft.'),
+  step('throat_warmup2', 'Jaw release',
+    'Let your mouth fall open and your jaw hang loose. Gently massage the muscles near your ears with your fingertips, then close and relax.'),
+  step('throat_warmup3', 'Shoulder shrugs',
+    'Breathe in and lift your shoulders up toward your ears. Breathe out and let them drop down heavily. Repeat a few times.'),
+  step('throat_warmup4', 'Tongue stretches',
+    'Open your mouth and stretch your tongue out and down toward your chin. Hold for a breath, then relax and repeat.'),
+  step('throat_warmup5', 'Humming',
+    'Close your lips and breathe in through your nose. As you breathe out, hum softly and feel the vibration in your throat and chest.'),
+  step('throat_warmup6', 'Side neck stretch',
+    'Sit tall and tilt one ear toward your shoulder. Let the opposite shoulder drop away and breathe into the side of your neck, then switch sides.'),
+  step('throat_warmup7', 'Chin tucks',
+    'Sit tall and gently draw your chin straight back, lengthening the back of your neck. Hold for a breath, then release.'),
+  step('throat_warmup8', 'Throat-clearing breath',
+    'Breathe in deeply through your nose. Breathe out through your mouth with a soft "ha" sound, letting your throat feel open and clear.'),
+];
+
+const throatPoses: SessionStep[] = [
+  step('throat_pose1', "Lion's breath",
+    'Kneel and rest your hands on your knees. Breathe in through your nose, then open your mouth wide, stick out your tongue and breathe out with a strong "ha".'),
+  step('throat_pose2', 'Fish pose',
+    'Lie on your back with your hands under your hips. Press into your forearms and lift your chest, letting your head rest back gently.'),
+  step('throat_pose3', 'Supported fish',
+    'Lie back over a block placed under your upper back, arms resting open. Let your throat and chest open and breathe slowly.'),
+  step('throat_pose4', 'Bridge with throat focus',
+    'Lie on your back with your knees bent and feet hip-width apart. Lift your hips and draw your chest toward your chin, keeping your neck still.'),
+  step('throat_pose5', 'Camel pose',
+    'Kneel with your hips over your knees. Place your hands on your lower back or heels and lift your chest up and back. Move gently.'),
+  step('throat_pose6', 'Cobra with throat opening',
+    'Lie on your belly with your hands beneath your shoulders. Lift your chest and gently lengthen the front of your throat as you gaze slightly up.'),
+  step('throat_pose7', 'Rabbit pose',
+    'From kneeling, hold your heels and round forward until the crown of your head rests on the floor. Lift your hips gently and breathe into your neck.'),
+  step('throat_pose8', 'Plank with chin tuck',
+    'Come into plank with your hands under your shoulders and your body in one line. Draw your chin slightly back to keep your neck long.'),
+  step('throat_pose9', "Child's pose with throat release",
+    'Kneel and sit back toward your heels. Fold forward and rest your forehead down, letting your throat and jaw soften.'),
+  step('throat_pose10', 'Cat-cow with full neck movement',
+    'On hands and knees, lift your chest and gaze up as you breathe in, then round your spine and drop your chin as you breathe out.'),
+  step('throat_pose11', 'Seated neck stretch',
+    'Sit comfortably with your legs crossed. Rest one hand on your head and gently tilt your ear toward your shoulder, then switch sides.'),
+  step('throat_pose12', 'Sphinx with throat focus',
+    'Lie on your belly and prop yourself up on your forearms, elbows under your shoulders. Lift your chest and breathe into your throat.'),
+  step('throat_pose13', 'Downward dog with neck release',
+    'From hands and knees, lift your hips up and back. Let your head hang heavy and gently nod or shake it to release your neck.'),
+  step('throat_pose14', 'Reclined bound angle with throat support',
+    'Lie on your back with the soles of your feet together and your knees falling open. Place a small roll under your neck and rest.'),
+  step('throat_pose15', 'Supine twist with neck',
+    'Lie on your back and let your bent knees fall to one side. Turn your head the other way and breathe, then switch sides.'),
+  step('throat_pose16', 'Savasana with neck support',
+    'Lie on your back with a small roll under your neck and your legs relaxed. Close your eyes and let your breath be natural.'),
+  step('throat_pose17', 'Seated humming meditation',
+    'Sit comfortably and close your eyes. Breathe in through your nose and hum softly as you breathe out, feeling the sound in your throat.'),
+  step('throat_pose18', 'Warrior II with voice',
+    'Step your feet wide, bend your front knee and stretch your arms out. Breathe in, then let out a long, steady sound as you breathe out.'),
+  step('throat_pose19', 'Legs up the wall with throat focus',
+    'Lie on your back with your hips close to a wall and your legs resting up against it. Soften your throat and breathe slowly.'),
+  step('throat_pose20', 'Seated butterfly with humming',
+    'Sit with the soles of your feet together and your knees falling open. Sit tall and hum gently as you breathe out.'),
+];
+
+const thirdEyeWarmups: SessionStep[] = [
+  step('thirdeye_warmup1', 'Eye circles',
+    'Sit tall and keep your head still. Slowly move your eyes in a wide circle, a few times each way, then close them and rest.'),
+  step('thirdeye_warmup2', 'Forehead massage',
+    'Place your fingertips at the center of your forehead. Make small, slow circles, moving out toward your temples.'),
+  step('thirdeye_warmup3', 'Palming',
+    'Rub your palms together until they feel warm. Cup them gently over your closed eyes and rest in the darkness for a few breaths.'),
+  step('thirdeye_warmup4', 'Soft gaze focus',
+    'Choose a point in front of you and rest your eyes on it softly, without straining. Let your breath slow down.'),
+  step('thirdeye_warmup5', 'Temple tapping',
+    'Use your fingertips to tap lightly and slowly on your temples. Keep your jaw and forehead relaxed.'),
+  step('thirdeye_warmup6', 'Eyebrow press',
+    'Place your thumbs under the inner edges of your eyebrows. Press gently for a few breaths, then release.'),
+  step('thirdeye_warmup7', 'Trataka preparation',
+    'Sit comfortably and place a small object or candle at eye level in front of you. Settle your posture and soften your gaze toward it.'),
+  step('thirdeye_warmup8', 'Brow drop breath',
+    'Close your eyes and breathe in. As you breathe out, let the space between your eyebrows soften and drop.'),
+];
+
+const thirdEyePoses: SessionStep[] = [
+  step('thirdeye_pose1', "Child's pose with forehead on block",
+    'Kneel and sit back toward your heels. Fold forward and rest your forehead on a block, so the point between your eyebrows is gently supported.'),
+  step('thirdeye_pose2', 'Downward dog',
+    'From hands and knees, lift your hips up and back. Press your hands into the floor and let your head hang heavy.'),
+  step('thirdeye_pose3', 'Dolphin pose',
+    'From hands and knees, lower onto your forearms. Lift your hips up and back and let your head hang between your arms.'),
+  step('thirdeye_pose4', 'Standing forward fold',
+    'Stand with your feet hip-width apart and fold forward from your hips. Bend your knees as much as you need and let your head hang.'),
+  step('thirdeye_pose5', 'Wide-legged forward fold with head down',
+    'Step your feet wide apart and fold forward, placing your hands on the floor. Let the top of your head move toward the ground.'),
+  step('thirdeye_pose6', 'Seated forward fold',
+    'Sit with your legs stretched out in front. Lengthen your spine, then fold forward over your legs and let your forehead soften down.'),
+  step('thirdeye_pose7', 'Head to knee pose',
+    'Sit with one leg stretched out and the other foot against your inner thigh. Fold forward over the straight leg, then switch sides.'),
+  step('thirdeye_pose8', 'Butterfly forward fold',
+    'Sit with the soles of your feet together and your knees falling open. Fold forward gently and let your forehead move toward your feet.'),
+  step('thirdeye_pose9', 'Rabbit pose',
+    'From kneeling, hold your heels and round forward until the crown of your head rests on the floor. Lift your hips gently and breathe.'),
+  step('thirdeye_pose10', 'Legs up the wall',
+    'Lie on your back with your hips close to a wall and your legs resting up against it. Close your eyes and rest.'),
+  step('thirdeye_pose11', 'Meditation seat with third eye focus',
+    'Sit comfortably with your eyes closed. Bring your attention to the point between your eyebrows and breathe slowly.'),
+  step('thirdeye_pose12', 'Forearm plank',
+    'Lower onto your forearms with your elbows under your shoulders. Step your feet back and hold your body in one steady line.'),
+  step('thirdeye_pose13', 'Savasana with eye pillow',
+    'Lie on your back with your legs relaxed. Rest a soft eye pillow or folded cloth over your eyes and let your breath be natural.'),
+  step('thirdeye_pose14', 'Eagle pose',
+    'Bend your knees and wrap one leg over the other, then wrap one arm under the other. Focus your gaze on one point, then switch sides.'),
+  step('thirdeye_pose15', 'Tree pose with steady gaze',
+    'Stand on one foot with the other foot resting against your standing leg. Fix your gaze on one still point, then switch sides.'),
+  step('thirdeye_pose16', 'Happy baby with eye softening',
+    'Lie on your back and hold the outer edges of your feet, knees bent toward your armpits. Close your eyes and soften your face.'),
+  step('thirdeye_pose17', 'Supine twist with eyes closed',
+    'Lie on your back and let your bent knees fall to one side. Close your eyes and breathe, then switch sides.'),
+  step('thirdeye_pose18', 'Cat-cow with eye softening',
+    'On hands and knees, arch and round your spine with your breath. Keep your eyes soft or closed as you move.'),
+  step('thirdeye_pose19', 'Reclined bound angle with eye pillow',
+    'Lie on your back with the soles of your feet together and your knees falling open. Rest an eye pillow over your eyes.'),
+  step('thirdeye_pose20', 'Trataka meditation seat',
+    'Sit comfortably and gaze softly at a candle flame or small point in front of you. When your eyes tire, close them and hold the image inside.'),
+];
+
+const crownWarmups: SessionStep[] = [
+  step('crown_warmup1', 'Crown awareness',
+    'Sit tall and close your eyes. Bring your attention to the very top of your head and breathe slowly.'),
+  step('crown_warmup2', 'Scalp massage',
+    'Place your fingertips on your scalp and make small, slow circles all over your head.'),
+  step('crown_warmup3', 'Arms reaching skyward',
+    'Stand or sit tall. Breathe in and reach both arms up toward the sky, then breathe out and lower them slowly.'),
+  step('crown_warmup4', 'Gentle neck extension',
+    'Sit tall and slowly lift your chin, letting your gaze move upward. Keep the back of your neck long, then return to center.'),
+  step('crown_warmup5', 'Spinal lengthening breath',
+    'Sit tall. As you breathe in, feel your spine growing longer from your tailbone to the top of your head. Breathe out and stay tall.'),
+  step('crown_warmup6', 'Crown-to-tailbone scan',
+    'Close your eyes and move your attention slowly down your spine, from the top of your head to your tailbone.'),
+  step('crown_warmup7', 'Silent sitting',
+    'Sit comfortably with your eyes closed. Let go of any effort and simply rest in silence.'),
+  step('crown_warmup8', 'Mudra activation',
+    'Rest your hands on your knees, palms up, and touch the tip of each index finger to your thumb. Sit quietly and breathe.'),
+];
+
+const crownPoses: SessionStep[] = [
+  step('crown_pose1', 'Lotus or easy seat in stillness',
+    'Sit cross-legged, or in lotus if it is comfortable. Rest your hands on your knees and let your body become still.'),
+  step('crown_pose2', "Child's pose",
+    'Kneel and sit back toward your heels. Fold forward and rest your forehead on the floor, arms relaxed.'),
+  step('crown_pose3', 'Rabbit pose',
+    'From kneeling, hold your heels and round forward until the crown of your head rests on the floor. Lift your hips gently and breathe.'),
+  step('crown_pose4', 'Downward dog as inversion',
+    'From hands and knees, lift your hips up and back. Let your head hang below your heart and rest there for a few breaths.'),
+  step('crown_pose5', 'Dolphin pose',
+    'From hands and knees, lower onto your forearms. Lift your hips up and back and let your head hang between your arms.'),
+  step('crown_pose6', 'Legs up the wall',
+    'Lie on your back with your hips close to a wall and your legs resting up against it. Close your eyes and rest.'),
+  step('crown_pose7', 'Savasana with intention of surrender',
+    'Lie on your back with your legs and arms relaxed. Close your eyes and let go completely, giving your weight to the floor.'),
+  step('crown_pose8', 'Standing forward fold with crown to floor',
+    'Stand with your feet hip-width apart and fold forward from your hips. Bend your knees and let the top of your head point to the floor.'),
+  step('crown_pose9', 'Mountain with arms raised',
+    'Stand tall with your feet together. Reach both arms up overhead and feel the length from your feet to your fingertips.'),
+  step('crown_pose10', 'Tree pose with arms in prayer above head',
+    'Stand on one foot with the other foot resting against your standing leg. Bring your palms together above your head, then switch sides.'),
+  step('crown_pose11', 'Half lotus meditation',
+    'Sit with one foot resting on the opposite thigh, if comfortable. Rest your hands on your knees, close your eyes and breathe.'),
+  step('crown_pose12', 'Easy seat with hands on crown',
+    'Sit cross-legged and rest your hands gently on the top of your head. Close your eyes and breathe into the crown.'),
+  step('crown_pose13', 'Reclined bound angle with arms overhead',
+    'Lie on your back with the soles of your feet together and your knees falling open. Stretch your arms overhead and rest.'),
+  step('crown_pose14', 'Sphinx with gaze upward',
+    'Lie on your belly and prop yourself up on your forearms. Lift your chest and let your gaze rise gently upward.'),
+  step('crown_pose15', 'Supported bridge',
+    'Lie on your back with your knees bent. Lift your hips and slide a block under your lower back, then rest your weight on it.'),
+  step('crown_pose16', 'Knees to chest in surrender',
+    'Lie on your back and hug your knees toward your chest. Let your head rest heavy and breathe slowly.'),
+  step('crown_pose17', 'Butterfly with palms upward',
+    'Sit with the soles of your feet together and your knees falling open. Rest your hands on your knees, palms facing up.'),
+  step('crown_pose18', 'Staff pose with crown lift',
+    'Sit with your legs stretched out in front and your hands beside your hips. Sit tall and lift through the top of your head.'),
+  step('crown_pose19', 'Cat-cow with crown awareness',
+    'On hands and knees, arch and round your spine with your breath. Feel the movement travel all the way to the top of your head.'),
+  step('crown_pose20', 'Silent meditation seat extended',
+    'Sit comfortably with your eyes closed. Rest in silence for longer than usual, letting your breath and thoughts settle.'),
+];
+
 const sessionNames = {
   pause:   { en: 'Pause',   es: '' },
   flow:    { en: 'Flow',    es: '' },
@@ -383,6 +590,33 @@ const heartSessions: PracticeSession[] = [
     poses: pick(heartPoses, [1, 2, 6, 7, 13, 15, 17, 19]) },
   { level: 'journey', name: sessionNames.journey, minutes: 45, warmups: heartWarmups,
     poses: heartPoses },
+];
+
+const throatSessions: PracticeSession[] = [
+  { level: 'pause',   name: sessionNames.pause,   minutes: 5,  warmups: [],
+    poses: pick(throatPoses, [9, 11, 14, 17, 19]) },
+  { level: 'flow',    name: sessionNames.flow,    minutes: 20, warmups: pick(throatWarmups, [1, 2, 5]),
+    poses: pick(throatPoses, [1, 2, 4, 5, 10, 13, 18, 20]) },
+  { level: 'journey', name: sessionNames.journey, minutes: 45, warmups: throatWarmups,
+    poses: throatPoses },
+];
+
+const thirdEyeSessions: PracticeSession[] = [
+  { level: 'pause',   name: sessionNames.pause,   minutes: 5,  warmups: [],
+    poses: pick(thirdEyePoses, [1, 8, 10, 11, 13]) },
+  { level: 'flow',    name: sessionNames.flow,    minutes: 20, warmups: pick(thirdEyeWarmups, [1, 3, 8]),
+    poses: pick(thirdEyePoses, [2, 3, 4, 7, 11, 14, 15, 20]) },
+  { level: 'journey', name: sessionNames.journey, minutes: 45, warmups: thirdEyeWarmups,
+    poses: thirdEyePoses },
+];
+
+const crownSessions: PracticeSession[] = [
+  { level: 'pause',   name: sessionNames.pause,   minutes: 5,  warmups: [],
+    poses: pick(crownPoses, [1, 2, 6, 7, 20]) },
+  { level: 'flow',    name: sessionNames.flow,    minutes: 20, warmups: pick(crownWarmups, [1, 3, 5]),
+    poses: pick(crownPoses, [1, 4, 5, 8, 9, 10, 15, 20]) },
+  { level: 'journey', name: sessionNames.journey, minutes: 45, warmups: crownWarmups,
+    poses: crownPoses },
 ];
 
 // ─── Chakra Data ─────────────────────────────────────────────────────────────
@@ -667,6 +901,7 @@ export const chakras: Chakra[] = [
     },
     blockedSummary:  { en: 'Difficulty expressing oneself, fear of judgment, lies, sore throat, creative blocks', es: '' },
     balancedSummary: { en: 'Clear & loving communication, authentic expression, active listening, voice aligned with the soul', es: '' },
+    sessions: throatSessions,
   },
 
   // ── 6. Third Eye ───────────────────────────────────────────────────────────
@@ -721,6 +956,7 @@ export const chakras: Chakra[] = [
     },
     blockedSummary:  { en: 'Spiritual disconnection, existential emptiness, depression, feeling of isolation', es: '' },
     balancedSummary: { en: 'Awakened intuition, inner clarity, active imagination, connection with the soul and dreams', es: '' },
+    sessions: thirdEyeSessions,
   },
 
   // ── 7. Crown ───────────────────────────────────────────────────────────────
@@ -778,5 +1014,6 @@ export const chakras: Chakra[] = [
     // by the content guide notes.
     blockedSummary:  { en: 'Inner peace, wisdom, connection with the All, expanded awareness, trust in the divine path — when blocked: fears, disconnection, emptiness', es: '' },
     balancedSummary: { en: 'Inner peace, wisdom, connection with the All, expanded awareness, trust in the divine path', es: '' },
+    sessions: crownSessions,
   },
 ];
