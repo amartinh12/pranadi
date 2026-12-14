@@ -641,10 +641,10 @@ export const chakras: Chakra[] = [
     energy:       { en: 'Masculine',  es: '' },
     shortStatement: { en: 'I AM',     es: '' },
     descriptor:   {
-      en: 'The anchor, the foundation. It is your grounding place, where your sense of security in the world is born.',
+      en: 'Your foundation. The Root Chakra is connected to your sense of safety, stability and belonging.',
       es: '',
     },
-    affirmation:  { en: 'I am safe. I belong. Life supports me.', es: '' },
+    affirmation:  { en: 'I am safe. I am grounded. I belong.', es: '' },
     influences: {
       en: ['Security', 'Survival', 'Financial stability', 'Home & belonging', 'Trust in life', 'Grounding'],
       es: [],
@@ -662,7 +662,7 @@ export const chakras: Chakra[] = [
       balanced: { en: 'Grounding, solid foundation', es: '' },
       high:     { en: 'Feeling stuck',              es: '' },
     },
-    journalPrompt: { en: 'What makes me feel safe right now in my life?', es: '' },
+    journalPrompt: { en: 'What makes me feel safe?', es: '' },
     practices: {
       en: ['Walking barefoot', 'Gardening', 'Strength training', 'Structured routines', 'Organizing spaces', 'Deep rest'],
       es: [],
@@ -710,11 +710,11 @@ export const chakras: Chakra[] = [
     element:      { en: 'Water',     es: '' },
     energy:       { en: 'Feminine',  es: '' },
     shortStatement: { en: 'I FEEL',  es: '' },
-    descriptor: {
-      en: 'Your own place, the dwelling of the self. The space where your emotions, pleasure and creativity reside.',
+    descriptor:   {
+      en: 'The home of your emotions, creativity and pleasure. It invites you to feel fully and enjoy being alive.',
       es: '',
     },
-    affirmation: { en: 'I allow myself to feel, flow and enjoy.', es: '' },
+    affirmation:  { en: 'I allow myself to feel and experience joy.', es: '' },
     influences: {
       en: ['Pleasure', 'Creativity', 'Sexuality', 'Emotions', 'Relationships', 'Worthiness', 'Flow in life'],
       es: [],
@@ -732,7 +732,7 @@ export const chakras: Chakra[] = [
       balanced: { en: 'Flow with responsibility',     es: '' },
       high:     { en: 'Addictions, Peter Pan',        es: '' },
     },
-    journalPrompt: { en: 'What does it mean for me to enjoy without guilt?', es: '' },
+    journalPrompt: { en: 'What brings me joy?', es: '' },
     practices: {
       en: ['Swimming', 'Conscious baths', 'Free dancing', 'Pelvic movement', 'Painting', 'Writing', 'Creating without structure'],
       es: [],
@@ -780,11 +780,11 @@ export const chakras: Chakra[] = [
     element:      { en: 'Fire',       es: '' },
     energy:       { en: 'Masculine',  es: '' },
     shortStatement: { en: 'I DO',     es: '' },
-    descriptor: {
-      en: 'City of jewels. Your inner power, your personal fire and your capacity for action.',
+    descriptor:   {
+      en: 'The home of your inner fire. It represents your confidence, personal power and freedom to make your own choices.',
       es: '',
     },
-    affirmation: { en: 'I trust myself. I have the power to create and sustain.', es: '' },
+    affirmation:  { en: 'I trust myself and my ability to take action.', es: '' },
     influences: {
       en: ['Personal power', 'Manifestation', 'Confidence', 'Magnetism', 'Discipline', 'Willpower', 'Healthy boundaries'],
       es: [],
@@ -802,7 +802,7 @@ export const chakras: Chakra[] = [
       balanced: { en: 'Confidence, focus',               es: '' },
       high:     { en: 'Control, rigidity',               es: '' },
     },
-    journalPrompt: { en: 'Where am I doubting myself when I actually already know the answer?', es: '' },
+    journalPrompt: { en: 'What am I proud of?', es: '' },
     practices: {
       en: ['Activities in the sun', 'HIIT / core exercise', 'Making decisions', 'Challenging yourself', 'Keeping commitments', 'Saying NO', 'Putting yourself first'],
       es: [],
@@ -850,11 +850,11 @@ export const chakras: Chakra[] = [
     element:      { en: 'Air',      es: '' },
     energy:       { en: 'Balance',  es: '' },
     shortStatement: { en: 'I LOVE', es: '' },
-    descriptor: {
-      en: 'The sound of life, connection and unconditional compassion. The bridge between the earthly and the divine.',
+    descriptor:   {
+      en: 'The center of love and compassion. It reminds you to care for yourself as deeply as you care for others.',
       es: '',
     },
-    affirmation: { en: 'I give and receive love freely.', es: '' },
+    affirmation:  { en: 'I am open to giving and receiving love.', es: '' },
     influences: {
       en: ['Self-love', 'Compassion', 'Forgiveness', 'Empathy', 'Vulnerability', 'Balance of giving & receiving', 'Handling pain'],
       es: [],
@@ -872,7 +872,7 @@ export const chakras: Chakra[] = [
       balanced: { en: 'Responsible sensitivity',  es: '' },
       high:     { en: 'Emotional overwhelm',      es: '' },
     },
-    journalPrompt: { en: 'Am I giving from love or from need?', es: '' },
+    journalPrompt: { en: 'What makes me feel loved?', es: '' },
     practices: {
       en: ['Conscious breathing', 'Practicing gratitude', 'Conscious acts of love', 'Self-care', 'Forgiveness work', 'Physical touch'],
       es: [],
@@ -920,11 +920,11 @@ export const chakras: Chakra[] = [
     element:      { en: 'Ether / Space', es: '' },
     energy:       { en: 'Masculine',     es: '' },
     shortStatement: { en: 'I SPEAK',     es: '' },
-    descriptor: {
-      en: 'Purification. Truth is expressed with clarity and authenticity.',
+    descriptor:   {
+      en: 'The center of your voice and self-expression. It is about honoring who you are and expressing what you feel.',
       es: '',
     },
-    affirmation: { en: 'I express my truth with clarity and love.', es: '' },
+    affirmation:  { en: 'I speak my truth with confidence and love.', es: '' },
     influences: {
       en: ['Communication', 'Authenticity', 'Personal expression', 'Truth', 'Conscious listening', 'Verbal creativity', 'Coherence'],
       es: [],
@@ -942,7 +942,7 @@ export const chakras: Chakra[] = [
       balanced: { en: 'Clarity & authenticity',        es: '' },
       high:     { en: 'Impulsiveness, lack of control', es: '' },
     },
-    journalPrompt: { en: 'What am I avoiding saying? Why?', es: '' },
+    journalPrompt: { en: 'What would I like to say today?', es: '' },
     practices: {
       en: ['Conscious writing', 'Affirmations out loud', 'Intentional silence', 'Active listening', 'Journaling'],
       es: [],
@@ -990,11 +990,11 @@ export const chakras: Chakra[] = [
     element:      { en: 'Light',     es: '' },
     energy:       { en: 'Feminine',  es: '' },
     shortStatement: { en: 'I SEE',   es: '' },
-    descriptor: {
-      en: 'To perceive, to know, to command. Center of intuition, inner wisdom and vision beyond the physical.',
+    descriptor:   {
+      en: 'The center of intuition and inner wisdom. It invites you to look within and listen to yourself.',
       es: '',
     },
-    affirmation: { en: 'I trust my intuition. I see clearly beyond the visible.', es: '' },
+    affirmation:  { en: 'I see clearly and trust my inner wisdom.', es: '' },
     influences: {
       en: ['Intuition', 'Inner vision', 'Wisdom', 'Imagination', 'Mental clarity', 'Perception', 'Dreams & vision'],
       es: [],
@@ -1012,7 +1012,7 @@ export const chakras: Chakra[] = [
       balanced: { en: 'Balance of reason & intuition',      es: '' },
       high:     { en: 'Excessive fantasy, obsession',       es: '' },
     },
-    journalPrompt: { en: 'What do I already know deep down but resist accepting?', es: '' },
+    journalPrompt: { en: 'What is my intuition telling me today?', es: '' },
     practices: {
       en: ['Eyes-closed meditation', 'Guided visualization', 'Intuitive journaling', 'Stargazing at night', 'Reducing screen time', 'Dream journal'],
       es: [],
@@ -1060,11 +1060,11 @@ export const chakras: Chakra[] = [
     element:      { en: 'Pure Consciousness', es: '' },
     energy:       { en: 'Balance',            es: '' },
     shortStatement: { en: 'I UNDERSTAND',    es: '' },
-    descriptor: {
-      en: 'The thousand-petaled lotus. Connection with the divine, pure consciousness and transcendence.',
+    descriptor:   {
+      en: 'Your connection to the divine. It is associated with spiritual awareness, inner peace and a sense of unity with life.',
       es: '',
     },
-    affirmation: { en: 'I am connected to the source. I am part of the whole.', es: '' },
+    affirmation:  { en: 'I am connected to something greater than myself.', es: '' },
     influences: {
       en: ['Spirituality', 'Divine connection', 'Life purpose', 'Expanded consciousness', 'Unity', 'Transcendence', 'Deep peace'],
       es: [],
@@ -1082,7 +1082,7 @@ export const chakras: Chakra[] = [
       balanced: { en: 'Grounded connection',      es: '' },
       high:     { en: 'Spiritual bypass',         es: '' },
     },
-    journalPrompt: { en: 'What connects me to something greater than myself?', es: '' },
+    journalPrompt: { en: 'When do I feel at peace?', es: '' },
     practices: {
       en: ['Silent meditation', 'Prayer or spiritual connection', 'Contemplating nature', 'Deep gratitude', 'Conscious fasting', 'Releasing control', 'Seva (service)'],
       es: [],

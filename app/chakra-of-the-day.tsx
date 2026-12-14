@@ -182,6 +182,9 @@ export default function ChakraOfTheDayScreen() {
         <View style={[styles.card, cardFit]}>
           <View style={[styles.bar, { backgroundColor: accent }]} />
           <Text style={[styles.label, labelFit]}>AFFIRMATION</Text>
+          <Text style={[styles.statement, { color: accent, fontSize: z(20), lineHeight: z(26), marginBottom: z(4) }]}>
+            {chakra.shortStatement.en}
+          </Text>
           <Text style={[styles.cardText, textFit]}>“{chakra.affirmation.en}”</Text>
         </View>
 
@@ -300,6 +303,7 @@ const styles = StyleSheet.create({
     color: neutralColors.textSecondary,
     marginBottom: 8,
   },
+  statement: { fontFamily: fonts.heading, letterSpacing: 1.5 },
   cardText: {
     fontFamily: fonts.body,
     fontSize: 18,
