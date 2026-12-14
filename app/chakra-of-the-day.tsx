@@ -155,6 +155,27 @@ export default function ChakraOfTheDayScreen() {
 
         <Text style={[styles.descriptor, { fontSize: z(17), lineHeight: z(26), marginTop: z(10) }]}>{chakra.descriptor.en}</Text>
 
+        {/* ── Sanskrit name · element · frequency ── */}
+        <View style={[styles.facts, { marginTop: z(16) }]}>
+          {[
+            { label: 'SANSKRIT', value: chakra.sanskritName },
+            { label: 'ELEMENT', value: chakra.element.en },
+            { label: 'FREQUENCY', value: `${chakra.frequency} Hz` },
+          ].map((f, i) => (
+            <View key={f.label} style={[styles.fact, i > 0 && { borderLeftWidth: 1, borderLeftColor: accent }]}>
+              <Text style={[styles.factLabel, { fontSize: z(11) }]}>{f.label}</Text>
+              <Text
+                style={[styles.factValue, { fontSize: z(16), lineHeight: z(21) }]}
+                numberOfLines={2}
+                adjustsFontSizeToFit
+                minimumFontScale={0.8}
+              >
+                {f.value}
+              </Text>
+            </View>
+          ))}
+        </View>
+
         <View style={[styles.divider, { backgroundColor: accent, marginTop: z(18), marginBottom: z(20) }]} />
 
         {/* ── Affirmation ── */}
@@ -255,6 +276,10 @@ const styles = StyleSheet.create({
     marginTop: 10,
     maxWidth: 330,
   },
+  facts: { flexDirection: 'row', alignSelf: 'stretch', justifyContent: 'center' },
+  fact: { flex: 1, alignItems: 'center', paddingHorizontal: 6 },
+  factLabel: { fontFamily: fonts.bodyMedium, letterSpacing: 1.4, color: neutralColors.textSecondary, marginBottom: 4 },
+  factValue: { fontFamily: fonts.heading, color: neutralColors.textPrimary, textAlign: 'center' },
   divider: { width: 46, height: 3, borderRadius: 2, marginTop: 18, marginBottom: 20 },
   card: {
     width: '100%',

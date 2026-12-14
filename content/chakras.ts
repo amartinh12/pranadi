@@ -40,6 +40,7 @@ export interface Chakra {
   number:         1 | 2 | 3 | 4 | 5 | 6 | 7;
   id:             string;                        // non-translated key
   sanskritName:   string;                        // non-translated
+  frequency:      number;                        // Solfeggio tone in Hz (played during the practice)
   displayName:    LocalizedString;
   colorToken:     keyof typeof chakraColors;     // references design token, no hardcoded hex
   mantra:         string;                        // non-translated
@@ -59,7 +60,6 @@ export interface Chakra {
   foods:          LocalizedList;
   blockedSummary:  LocalizedString;
   balancedSummary: LocalizedString;
-  qualities?:      LocalizedList;                // three short words shown on the pose screen
   carryItWithYou?: { title: LocalizedString; tips: LocalizedList }; // closing page after a practice
   sessions?:       PracticeSession[];            // Pause / Flow / Journey; filled per chakra as ready
 }
@@ -633,6 +633,7 @@ export const chakras: Chakra[] = [
     number:      1,
     id:          'root',
     sanskritName: 'Muladhara',
+    frequency:    396,
     displayName:  { en: 'Root Chakra',  es: '' },
     colorToken:   'root',
     mantra:       'LAM',
@@ -680,7 +681,6 @@ export const chakras: Chakra[] = [
     },
     blockedSummary:  { en: 'Fears, anxiety, insecurity, financial problems, disconnection from the body, fatigue', es: '' },
     balancedSummary: { en: 'Sense of stability, basic trust, connection with the body, vital energy, grounding', es: '' },
-    qualities: { en: ['Grounding', 'Stability', 'Calm'], es: [] },
     carryItWithYou: {
       title: { en: 'Root Chakra — Grounding & Stability', es: '' },
       tips: {
@@ -703,6 +703,7 @@ export const chakras: Chakra[] = [
     number:      2,
     id:          'sacral',
     sanskritName: 'Svadhisthana',
+    frequency:    417,
     displayName:  { en: 'Sacral Chakra', es: '' },
     colorToken:   'sacral',
     mantra:       'VAM',
@@ -750,7 +751,6 @@ export const chakras: Chakra[] = [
     },
     blockedSummary:  { en: 'Guilt, sexual repression, creative blocks, emotional dependency, addictions', es: '' },
     balancedSummary: { en: 'Emotional fluidity, active creativity, body enjoyment, healthy relationships', es: '' },
-    qualities: { en: ['Flow', 'Creativity', 'Pleasure'], es: [] },
     carryItWithYou: {
       title: { en: 'Sacral Chakra — Creativity & Pleasure', es: '' },
       tips: {
@@ -773,6 +773,7 @@ export const chakras: Chakra[] = [
     number:      3,
     id:          'solarPlexus',
     sanskritName: 'Manipura',
+    frequency:    528,
     displayName:  { en: 'Solar Plexus', es: '' },
     colorToken:   'solarPlexus',
     mantra:       'RAM',
@@ -842,6 +843,7 @@ export const chakras: Chakra[] = [
     number:      4,
     id:          'heart',
     sanskritName: 'Anahata',
+    frequency:    639,
     displayName:  { en: 'Heart Chakra', es: '' },
     colorToken:   'heart',
     mantra:       'YAM',
@@ -911,6 +913,7 @@ export const chakras: Chakra[] = [
     number:      5,
     id:          'throat',
     sanskritName: 'Vishuddha',
+    frequency:    741,
     displayName:  { en: 'Throat Chakra', es: '' },
     colorToken:   'throat',
     mantra:       'HAM',
@@ -980,6 +983,7 @@ export const chakras: Chakra[] = [
     number:      6,
     id:          'thirdEye',
     sanskritName: 'Ajna',
+    frequency:    852,
     displayName:  { en: 'Third Eye',  es: '' },
     colorToken:   'thirdEye',
     mantra:       'OM / AUM',
@@ -1049,6 +1053,7 @@ export const chakras: Chakra[] = [
     number:      7,
     id:          'crown',
     sanskritName: 'Sahasrara',
+    frequency:    963,
     displayName:  { en: 'Crown Chakra',    es: '' },
     colorToken:   'crown',
     mantra:       'OM / AUM',
