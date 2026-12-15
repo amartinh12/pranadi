@@ -7,7 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { setAudioModeAsync, useAudioPlayer } from 'expo-audio';
 import { chakraDeep, fonts, neutralColors, poseColors, spacing, fontSize } from '../theme/tokens';
-import { Chakra, chakras, SessionStep } from '../content/chakras';
+import { BreathPattern, Chakra, chakras, SessionStep } from '../content/chakras';
 import { poseImages } from '../content/poseImages';
 
 // Painted chakra symbols (transparent cut-outs). `fill` is how much of each image the
@@ -36,13 +36,49 @@ const TONES: Record<string, { src: number }> = {
 // A soft struck-bowl chime for when a pose's timer finishes
 const CHIME = require('../assets/sounds/chime.wav');
 
-// Box breathing while the timer runs: four steps of 4 seconds each
-const BREATH = ['Breathe in', 'Hold', 'Breathe out', 'Hold'];
-const BREATH_SECONDS = 4;
-// Spoken cues (ElevenLabs voice "Sarah"), one clip per word; both holds share a clip
-const VOICE_IN   = require('../assets/sounds/voice-breathe-in.mp3');
-const VOICE_HOLD = require('../assets/sounds/voice-hold.mp3');
-const VOICE_OUT  = require('../assets/sounds/voice-breathe-out.mp3');
+// Breathing guide while the timer runs, paced by each step's breathing pattern.
+type Cue = 'in' | 'hold' | 'out' | 'natural' | 'fire' | 'rest' | 'hum' | 'ha' | 'ah';
+const CUE_TEXT: Record<Cue, string> = {
+  in: 'Breathe in', hold: 'Hold', out: 'Breathe out', natural: 'Breathe naturally',
+  fire: 'Breath of fire', rest: 'Rest', hum: 'Breathe out · Hum', ha: 'Breathe out · Ha', ah: 'Breathe out · Ah',
+};
+// Each pattern repeats a cycle of [cue, seconds]. 'natural' is said once, at the start.
+const PATTERNS: Record<BreathPattern, [Cue, number][]> = {
+  steady:  [['in', 4], ['out', 4]],
+  flowing: [['in', 4], ['out', 4]],
+  calming: [['in', 4], ['out', 6]],
+  box:     [['in', 4], ['hold', 4], ['out', 4], ['hold', 4]],
+  hum:     [['in', 4], ['hum', 6]],
+  ha:      [['in', 4], ['ha', 6]],
+  ah:      [['in', 4], ['ah', 6]],
+  fire:    [['fire', 20], ['rest', 10]],
+  natural: [['natural', Number.MAX_SAFE_INTEGER]],
+};
+const FIRE_CAUTION =
+  'Gentle option: breathe slowly instead. Skip breath of fire if you are pregnant, or have high blood pressure, a heart condition, or feel dizzy.';
+// Where we are in the pattern after `elapsed` seconds: the cue, its length, and whether it starts now
+function breathAt(pattern: BreathPattern, elapsed: number) {
+  const cycle = PATTERNS[pattern];
+  const total = cycle.reduce((sum, [, secs]) => sum + secs, 0);
+  let t = elapsed % total;
+  for (const [cue, secs] of cycle) {
+    if (t < secs) return { cue, secs, startsNow: t === 0 };
+    t -= secs;
+  }
+  return { cue: cycle[0][0], secs: cycle[0][1], startsNow: false };
+}
+// Spoken cues (ElevenLabs voice "Lunaria", generated on a paid plan on 14 Dec 2026)
+const VOICE_FILES: Record<Cue, number> = {
+  in:      require('../assets/sounds/voice-breathe-in.mp3'),
+  hold:    require('../assets/sounds/voice-hold.mp3'),
+  out:     require('../assets/sounds/voice-breathe-out.mp3'),
+  natural: require('../assets/sounds/voice-breathe-naturally.mp3'),
+  fire:    require('../assets/sounds/voice-breath-of-fire.mp3'),
+  rest:    require('../assets/sounds/voice-rest.mp3'),
+  hum:     require('../assets/sounds/voice-hum.mp3'),
+  ha:      require('../assets/sounds/voice-ha.mp3'),
+  ah:      require('../assets/sounds/voice-ah.mp3'),
+};
 
 // Small line icons drawn with plain Views (no icon library)
 function LotusIcon({ color }: { color: string }) {
@@ -111,39 +147,63 @@ function StepPage({
 
   const done = remaining <= 0;
 
-  // Breathing guide: a new step every 4 seconds while the timer runs. The cue fades in and
+  // Breathing guide: follows this step's pattern while the timer runs. Each cue fades in and
   // out on the card, and a recorded voice says it softly (unless sound is muted).
   const breathing = running && !done;
   const elapsed = seconds - remaining;
-  const breathStep = Math.floor(elapsed / BREATH_SECONDS) % BREATH.length;
+  const { cue, secs: cueSecs, startsNow } = breathAt(step.breath, elapsed);
   const cueOpacity = useRef(new Animated.Value(0)).current;
+  const firePulse = useRef(new Animated.Value(0.3)).current;
   const lastCue = useRef(-1);
-  const voiceIn = useAudioPlayer(VOICE_IN);
-  const voiceHold = useAudioPlayer(VOICE_HOLD);
-  const voiceOut = useAudioPlayer(VOICE_OUT);
-  const voices = [voiceIn, voiceHold, voiceOut, voiceHold];
+  const voices: Record<Cue, ReturnType<typeof useAudioPlayer>> = {
+    in: useAudioPlayer(VOICE_FILES.in),
+    hold: useAudioPlayer(VOICE_FILES.hold),
+    out: useAudioPlayer(VOICE_FILES.out),
+    natural: useAudioPlayer(VOICE_FILES.natural),
+    fire: useAudioPlayer(VOICE_FILES.fire),
+    rest: useAudioPlayer(VOICE_FILES.rest),
+    hum: useAudioPlayer(VOICE_FILES.hum),
+    ha: useAudioPlayer(VOICE_FILES.ha),
+    ah: useAudioPlayer(VOICE_FILES.ah),
+  };
   useEffect(() => {
     if (!breathing) {
-      voices.forEach(v => v.pause());
+      Object.values(voices).forEach(v => v.pause());
       Animated.timing(cueOpacity, { toValue: 0, duration: 300, useNativeDriver: true }).start();
       return;
     }
-    if (elapsed % BREATH_SECONDS !== 0 || lastCue.current === elapsed) return;
+    if (!startsNow || lastCue.current === elapsed) return;
     lastCue.current = elapsed;
     if (soundOn) {
       // Rewind, then play once the rewind has finished (playing straight away can be dropped)
-      const voice = voices[breathStep];
+      const voice = voices[cue];
       voice.volume = 1;
       voice.seekTo(0).then(() => voice.play(), () => voice.play());
     }
+    // Show the cue for most of its length ("Breathe naturally" just for a few seconds)
+    const shown = cue === 'natural' ? 3000 : cueSecs * 1000;
     cueOpacity.setValue(0);
     Animated.sequence([
       Animated.timing(cueOpacity, { toValue: 1, duration: 700, useNativeDriver: true }),
-      Animated.delay(2200),
+      Animated.delay(Math.max(0, shown - 1600)),
       Animated.timing(cueOpacity, { toValue: 0, duration: 900, useNativeDriver: true }),
     ]).start();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [breathing, elapsed, breathStep, soundOn, cueOpacity]);
+  }, [breathing, elapsed, startsNow, cue, cueSecs, soundOn, cueOpacity]);
+
+  // Breath of fire: a dot pulses twice a second to keep the rhythm
+  const firing = breathing && cue === 'fire';
+  useEffect(() => {
+    if (!firing) return;
+    const pulse = Animated.loop(
+      Animated.sequence([
+        Animated.timing(firePulse, { toValue: 1, duration: 150, useNativeDriver: true }),
+        Animated.timing(firePulse, { toValue: 0.3, duration: 350, useNativeDriver: true }),
+      ]),
+    );
+    pulse.start();
+    return () => pulse.stop();
+  }, [firing, firePulse]);
 
   // Chime and vibrate once, when the countdown reaches zero (not when skipped)
   useEffect(() => {
@@ -217,13 +277,21 @@ function StepPage({
             {image && <Image source={image} style={styles.image} resizeMode="contain" />}
             {/* Breathing cue, fading in and out over the illustration */}
             <Animated.View pointerEvents="none" style={[styles.cueWrap, { opacity: cueOpacity }]}>
-              <Text style={[styles.cueText, { color: accent }]}>{BREATH[breathStep]}</Text>
+              <View style={styles.cuePill}>
+                {firing && (
+                  <Animated.View
+                    style={[styles.fireDot, { backgroundColor: accent, opacity: firePulse, transform: [{ scale: firePulse }] }]}
+                  />
+                )}
+                <Text style={[styles.cueText, { color: accent }]}>{CUE_TEXT[cue]}</Text>
+              </View>
             </Animated.View>
           </View>
 
           <View style={styles.divider} />
 
           <Text style={[styles.description, compact && styles.descriptionCompact]}>{step.description.en}</Text>
+          {step.breath === 'fire' && <Text style={styles.caution}>{FIRE_CAUTION}</Text>}
 
           {/* Info panel: chakra name · countdown · frequency, on a soft chakra-tinted panel.
               The progress line runs along its bottom edge. */}
@@ -496,15 +564,28 @@ const styles = StyleSheet.create({
     bottom: spacing.sm,
     alignItems: 'center',
   },
-  cueText: {
-    fontFamily: fonts.italic,
-    fontSize: 22,
-    letterSpacing: 0.5,
+  cuePill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
     backgroundColor: 'rgba(255, 255, 255, 0.85)',
     paddingHorizontal: 18,
     paddingVertical: 6,
     borderRadius: 18,
-    overflow: 'hidden',
+  },
+  cueText: {
+    fontFamily: fonts.italic,
+    fontSize: 22,
+    letterSpacing: 0.5,
+  },
+  fireDot: { width: 12, height: 12, borderRadius: 6 },
+  caution: {
+    fontFamily: fonts.italic,
+    fontSize: 12,
+    lineHeight: 17,
+    color: poseColors.gray,
+    textAlign: 'center',
+    marginTop: spacing.xs,
   },
   image: {
     flex: 1,

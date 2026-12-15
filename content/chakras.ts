@@ -22,7 +22,14 @@ export type SessionStep = {
   name:        LocalizedString;
   description: LocalizedString;   // how to do it, shown on the step's page
   sanskrit?:   string;            // traditional pose name; warm-ups have none
+  breath:      BreathPattern;     // how the breathing guide paces this step
 };
+
+// How the breathing guide paces each step:
+//   steady / flowing: in 4, out 4 · calming: in 4, out 6 · box: in 4, hold 4, out 4, hold 4
+//   hum / ha / ah: in 4, then out 6 with that sound · natural: "Breathe naturally" once
+//   fire: rounds of breath of fire (quick nose out-breaths) with rest between, plus a caution
+export type BreathPattern = 'steady' | 'flowing' | 'calming' | 'box' | 'natural' | 'fire' | 'hum' | 'ha' | 'ah';
 
 export type SessionLevel = 'pause' | 'flow' | 'journey';
 
@@ -119,11 +126,65 @@ const sanskritNames: Record<string, string> = {
   crown_pose19: 'Marjaryasana–Bitilasana', crown_pose20: 'Sukhasana',
 };
 
+// Breathing pattern by step key; anything not listed is 'steady' (strong held poses).
+// Reviewed in "PraNadi breathing patterns - review.docx" (Dec 2026).
+const keysAs = (pattern: BreathPattern, keys: string[]) => keys.map((k) => [k, pattern] as const);
+const breathPatterns: Record<string, BreathPattern> = Object.fromEntries([
+  ...keysAs('flowing', [
+    'root_warmup1', 'root_warmup3', 'root_warmup4', 'root_warmup5', 'root_warmup6', 'root_pose2',
+    'root_pose15', 'sacral_warmup1', 'sacral_warmup2', 'sacral_warmup3', 'sacral_warmup4',
+    'sacral_warmup5', 'sacral_warmup6', 'sacral_warmup7', 'sacral_warmup8', 'sacral_pose14',
+    'sacral_pose16', 'sacral_pose17', 'solar_warmup1', 'solar_warmup2', 'solar_warmup3',
+    'solar_warmup4', 'solar_warmup5', 'solar_warmup6', 'solar_warmup7', 'heart_warmup1',
+    'heart_warmup2', 'heart_warmup3', 'heart_warmup5', 'heart_warmup6', 'heart_warmup7',
+    'heart_pose1', 'throat_warmup1', 'throat_warmup3', 'throat_warmup7', 'throat_pose10',
+    'thirdeye_pose18', 'crown_warmup3', 'crown_warmup4', 'crown_warmup5', 'crown_pose9',
+    'crown_pose19',
+  ]),
+  ...keysAs('calming', [
+    'root_warmup7', 'root_warmup8', 'root_pose8', 'root_pose10', 'root_pose14', 'root_pose16',
+    'root_pose19', 'root_pose20', 'sacral_pose2', 'sacral_pose3', 'sacral_pose10', 'sacral_pose11',
+    'sacral_pose12', 'sacral_pose13', 'sacral_pose15', 'solar_pose10', 'solar_pose12',
+    'solar_pose14', 'solar_pose15', 'heart_warmup4', 'heart_warmup8', 'heart_pose2', 'heart_pose4',
+    'heart_pose8', 'heart_pose10', 'heart_pose16', 'heart_pose20', 'throat_warmup6', 'throat_pose3',
+    'throat_pose7', 'throat_pose9', 'throat_pose11', 'throat_pose12', 'throat_pose14',
+    'throat_pose15', 'throat_pose19', 'thirdeye_warmup8', 'thirdeye_pose1', 'thirdeye_pose4',
+    'thirdeye_pose5', 'thirdeye_pose6', 'thirdeye_pose7', 'thirdeye_pose8', 'thirdeye_pose9',
+    'thirdeye_pose10', 'thirdeye_pose16', 'thirdeye_pose17', 'thirdeye_pose19', 'crown_pose2',
+    'crown_pose3', 'crown_pose6', 'crown_pose8', 'crown_pose13', 'crown_pose14', 'crown_pose15',
+    'crown_pose16', 'crown_pose17',
+  ]),
+  ...keysAs('box', [
+    'root_pose9', 'heart_pose17', 'thirdeye_warmup7', 'thirdeye_pose11', 'thirdeye_pose20',
+    'crown_warmup1', 'crown_warmup7', 'crown_warmup8', 'crown_pose1', 'crown_pose11',
+    'crown_pose12', 'crown_pose20',
+  ]),
+  ...keysAs('natural', [
+    'root_warmup2', 'root_pose21', 'sacral_pose18', 'solar_pose16', 'heart_pose19',
+    'throat_warmup2', 'throat_warmup4', 'throat_pose16', 'thirdeye_warmup1', 'thirdeye_warmup2',
+    'thirdeye_warmup3', 'thirdeye_warmup4', 'thirdeye_warmup5', 'thirdeye_warmup6',
+    'thirdeye_pose13', 'crown_warmup2', 'crown_warmup6', 'crown_pose7',
+  ]),
+  ...keysAs('fire', [
+    'solar_warmup8',
+  ]),
+  ...keysAs('hum', [
+    'throat_warmup5', 'throat_pose17', 'throat_pose20',
+  ]),
+  ...keysAs('ha', [
+    'throat_warmup8', 'throat_pose1',
+  ]),
+  ...keysAs('ah', [
+    'throat_pose18',
+  ]),
+]);
+
 const step = (key: string, en: string, description: string): SessionStep => ({
   key,
   name: { en, es: '' },
   description: { en: description, es: '' },
   sanskrit: sanskritNames[key],
+  breath: breathPatterns[key] ?? 'steady',
 });
 const pick = (list: SessionStep[], numbers: number[]): SessionStep[] => numbers.map((n) => list[n - 1]);
 
