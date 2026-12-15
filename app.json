@@ -10,9 +10,11 @@
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.pranadi.app",
-      "buildNumber": "1",
       "runtimeVersion": {
-        "policy": "sdkVersion"
+        "policy": "appVersion"
+      },
+      "config": {
+        "usesNonExemptEncryption": false
       }
     },
     "android": {
