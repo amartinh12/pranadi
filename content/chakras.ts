@@ -702,7 +702,7 @@ export const chakras: Chakra[] = [
     energy:       { en: 'Masculine',  es: '' },
     shortStatement: { en: 'I AM',     es: '' },
     descriptor:   {
-      en: 'Your foundation. The Root Chakra is connected to your sense of safety, stability and belonging.',
+      en: 'The root chakra is about feeling at home in your body and finding a sense of stability, even when life feels uncertain.',
       es: '',
     },
     affirmation:  { en: 'I am safe. I am grounded. I belong.', es: '' },
@@ -772,7 +772,7 @@ export const chakras: Chakra[] = [
     energy:       { en: 'Feminine',  es: '' },
     shortStatement: { en: 'I FEEL',  es: '' },
     descriptor:   {
-      en: 'The home of your emotions, creativity and pleasure. It invites you to feel fully and enjoy being alive.',
+      en: 'The sacral chakra is about making room for your emotions, exploring your desires and allowing yourself to enjoy being alive.',
       es: '',
     },
     affirmation:  { en: 'I allow myself to feel and experience joy.', es: '' },
@@ -842,7 +842,7 @@ export const chakras: Chakra[] = [
     energy:       { en: 'Masculine',  es: '' },
     shortStatement: { en: 'I DO',     es: '' },
     descriptor:   {
-      en: 'The home of your inner fire. It represents your confidence, personal power and freedom to make your own choices.',
+      en: 'The solar plexus represents your personal power. It is connected to your confidence, your choices and your ability to shape your own life.',
       es: '',
     },
     affirmation:  { en: 'I trust myself and my ability to take action.', es: '' },
@@ -912,7 +912,7 @@ export const chakras: Chakra[] = [
     energy:       { en: 'Balance',  es: '' },
     shortStatement: { en: 'I LOVE', es: '' },
     descriptor:   {
-      en: 'The center of love and compassion. It reminds you to care for yourself as deeply as you care for others.',
+      en: 'The heart chakra is about how we love, how we receive love and how we care for ourselves when life hurts.',
       es: '',
     },
     affirmation:  { en: 'I am open to giving and receiving love.', es: '' },
@@ -982,7 +982,7 @@ export const chakras: Chakra[] = [
     energy:       { en: 'Masculine',     es: '' },
     shortStatement: { en: 'I SPEAK',     es: '' },
     descriptor:   {
-      en: 'The center of your voice and self-expression. It is about honoring who you are and expressing what you feel.',
+      en: 'The throat chakra is connected to your voice, your ability to express who you are and your willingness to be heard.',
       es: '',
     },
     affirmation:  { en: 'I speak my truth with confidence and love.', es: '' },
@@ -1052,7 +1052,7 @@ export const chakras: Chakra[] = [
     energy:       { en: 'Feminine',  es: '' },
     shortStatement: { en: 'I SEE',   es: '' },
     descriptor:   {
-      en: 'The center of intuition and inner wisdom. It invites you to look within and listen to yourself.',
+      en: 'The third eye invites you to look inward, listen to your intuition and become more aware of how you perceive the world.',
       es: '',
     },
     affirmation:  { en: 'I see clearly and trust my inner wisdom.', es: '' },
@@ -1122,7 +1122,7 @@ export const chakras: Chakra[] = [
     energy:       { en: 'Balance',            es: '' },
     shortStatement: { en: 'I UNDERSTAND',    es: '' },
     descriptor:   {
-      en: 'Your connection to the divine. It is associated with spiritual awareness, inner peace and a sense of unity with life.',
+      en: 'The crown chakra invites you to explore your spiritual nature and your connection to something greater than yourself.',
       es: '',
     },
     affirmation:  { en: 'I am connected to something greater than myself.', es: '' },
