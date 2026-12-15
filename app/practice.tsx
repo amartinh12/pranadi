@@ -39,8 +39,8 @@ const CHIME = require('../assets/sounds/chime.wav');
 // Breathing guide while the timer runs, paced by each step's breathing pattern.
 type Cue = 'in' | 'hold' | 'out' | 'natural' | 'fire' | 'rest' | 'hum' | 'ha' | 'ah';
 const CUE_TEXT: Record<Cue, string> = {
-  in: 'Breathe in', hold: 'Hold', out: 'Breathe out', natural: 'Breathe naturally',
-  fire: 'Breath of fire', rest: 'Rest', hum: 'Breathe out · Hum', ha: 'Breathe out · Ha', ah: 'Breathe out · Ah',
+  in: 'Inhale', hold: 'Hold', out: 'Exhale', natural: 'Breathe naturally',
+  fire: 'Breath of fire', rest: 'Rest', hum: 'Exhale · Hum', ha: 'Exhale · Ha', ah: 'Exhale · Ah',
 };
 // Each pattern repeats a cycle of [cue, seconds]. 'natural' is said once, at the start.
 const PATTERNS: Record<BreathPattern, [Cue, number][]> = {
@@ -67,7 +67,8 @@ function breathAt(pattern: BreathPattern, elapsed: number) {
   }
   return { cue: cycle[0][0], secs: cycle[0][1], startsNow: false };
 }
-// Spoken cues (ElevenLabs voice "Lunaria", generated on a paid plan on 14 Dec 2026)
+// Spoken cues (ElevenLabs voice "Ruth", generated on a paid plan on 14 Dec 2026).
+// The in/out clips say "Inhale" and "Exhale".
 const VOICE_FILES: Record<Cue, number> = {
   in:      require('../assets/sounds/voice-breathe-in.mp3'),
   hold:    require('../assets/sounds/voice-hold.mp3'),
