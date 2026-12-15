@@ -5,7 +5,7 @@ import {
 import { Text } from '../components/Text';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { setAudioModeAsync, useAudioPlayer } from 'expo-audio';
+import { setAudioModeAsync, useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
 import { chakraDeep, fonts, neutralColors, poseColors, spacing, fontSize } from '../theme/tokens';
 import { BreathPattern, Chakra, chakras, SessionStep } from '../content/chakras';
 import { poseImages } from '../content/poseImages';
@@ -376,18 +376,21 @@ export default function PracticeScreen() {
   // (tone, chime and voice); it starts on and nothing is remembered.
   const tone = chakra ? TONES[chakra.id] : undefined;
   const player = useAudioPlayer(tone?.src);
+  const toneLoaded = useAudioPlayerStatus(player).isLoaded;
   const [soundOn, setSoundOn] = useState(true);
   const chime = useAudioPlayer(CHIME);
   useEffect(() => {
     setAudioModeAsync({ playsInSilentMode: true }).catch(() => {});
   }, []);
   useEffect(() => {
-    if (!tone) return;
+    // Start only once the tone file has loaded: in the installed app a play() sent before
+    // then is ignored (Expo Go loads faster, which hid this)
+    if (!tone || !toneLoaded) return;
     player.loop = true;
     player.volume = 0.5;
     if (soundOn) player.play();
     else player.pause();
-  }, [soundOn, player, tone]);
+  }, [soundOn, player, tone, toneLoaded]);
 
   // Chakras without sessions yet keep the simple placeholder
   if (!chakra || !session) {
